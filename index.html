@@ -1,0 +1,3821 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1024">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Română pentru Ron – Rumänisch lernen für den Alltag: hören, nachsprechen, sprechen. Offline, ohne Anmeldung.">
+<title>Lernen · Română pentru Ron</title>
+<style>
+/* ============================================================
+   Design-Tokens
+   ============================================================ */
+:root{
+  --bg:#090d20;
+  --bg-2:#111632;
+  --card:#171d42;
+  --card-2:#1d244e;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.17);
+  --text:#f7f3ea;
+  --muted:#aeb5d4;
+  --gold:#f7c65a;
+  --gold-2:#ffb347;
+  --green:#8ee07a;
+  --green-2:#57c785;
+  --violet:#9b8cff;
+  --rose:#ff879e;
+  --red:#ff7a7a;
+  --blue:#6ec8ff;
+  --radius:24px;
+  --radius-sm:16px;
+  --shadow:0 22px 55px rgba(0,0,0,.36);
+  --tabbar-h:82px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.5;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 620px at 88% -8%, rgba(247,198,90,.13), transparent 60%),
+    radial-gradient(900px 700px at -12% 18%, rgba(124,108,242,.22), transparent 62%),
+    radial-gradient(800px 600px at 55% 110%, rgba(87,199,133,.10), transparent 65%),
+    linear-gradient(165deg,#0b1024 0%,#0a0e21 46%,#0e1230 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+h1,h2,h3,h4,p{margin-top:0}
+p{margin-bottom:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+::selection{background:rgba(247,198,90,.35);color:#fff}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-70px;z-index:200;padding:10px 14px;border-radius:12px;background:var(--gold);color:#201503;font-weight:800;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.center{text-align:center;justify-content:center}
+.row{display:flex;align-items:center;gap:10px}
+.wrap{flex-wrap:wrap}
+.gap{gap:10px}
+
+/* ============================================================
+   Grundgerüst
+   ============================================================ */
+.app{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:1040px;
+  margin:0 auto;
+  padding:16px 16px calc(var(--tabbar-h) + 38px + env(safe-area-inset-bottom));
+}
+.topbar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{
+  flex:none;width:44px;height:44px;border-radius:15px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffd36a,#ffb13d);
+  color:#231603;font-weight:900;font-size:15px;letter-spacing:.4px;
+  box-shadow:0 10px 24px rgba(247,198,90,.26);
+}
+.brand-text{min-width:0}
+.brand-name{font-size:19px;font-weight:850;letter-spacing:-.015em;line-height:1.2}
+.brand-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
+.hud{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.hud-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  min-height:38px;padding:6px 11px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
+  font-size:12.5px;font-weight:700;color:#e7e9f7;white-space:nowrap;
+}
+.hud-pill b{color:var(--gold);font-weight:850;font-size:13px}
+main{display:block}
+.view{animation:fadeUp .26s ease both}
+
+/* ============================================================
+   Bausteine
+   ============================================================ */
+.card{
+  background:linear-gradient(160deg,rgba(31,38,80,.93),rgba(18,23,52,.95));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px;
+}
+.card--inset{box-shadow:none;background:rgba(255,255,255,.035);border-color:var(--line);border-radius:20px;padding:16px}
+.eyebrow{
+  margin:0 0 6px;font-size:11px;font-weight:850;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);
+}
+.lead{font-size:15.5px;line-height:1.55;color:#d4d8ee;margin:8px 0 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.section-head--flush{margin:0}
+.section-head h2{font-size:20px;letter-spacing:-.015em;margin:0}
+.page-head{margin:4px 0 16px}
+.page-head h1{font-size:28px;line-height:1.15;letter-spacing:-.025em;margin:0}
+.page-head .lead{max-width:64ch}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:999px;
+  font-size:12px;font-weight:750;line-height:1.2;white-space:nowrap;
+  background:rgba(255,255,255,.07);border:1px solid var(--line);color:#e7e9f7;
+}
+.pill--soft{background:rgba(247,198,90,.1);border-color:rgba(247,198,90,.24);color:#ffe3a8}
+.pill--gold{background:rgba(142,224,122,.11);border-color:rgba(142,224,122,.25);color:#c9f6bc}
+.progress-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#d7dbef;margin-bottom:7px}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar>span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--green-2),var(--green));transition:width .5s cubic-bezier(.22,1,.36,1)}
+.bar--gold>span{background:linear-gradient(90deg,var(--gold-2),var(--gold))}
+.bar--violet>span{background:linear-gradient(90deg,#7c6cf2,#b9adff)}
+.bar--urgent>span{background:linear-gradient(90deg,#ff6b6b,#ffb36b)}
+.bar--session{margin:0 0 12px;height:8px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:12px 18px;
+  border:1px solid transparent;border-radius:16px;
+  background:transparent;
+  font-weight:800;font-size:15.5px;line-height:1.2;text-align:center;
+  text-decoration:none;
+  transition:transform .14s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease,opacity .2s ease;
+  user-select:none;
+}
+.btn:active:not(:disabled){transform:scale(.975)}
+.btn--gold{background:linear-gradient(135deg,#ffd36a,#ffb13d);color:#241603;box-shadow:0 10px 26px rgba(255,184,66,.26)}
+.btn--gold:hover:not(:disabled){box-shadow:0 12px 32px rgba(255,184,66,.38)}
+.btn--violet{background:linear-gradient(135deg,#a99cff,#7c6cf2);color:#fff;box-shadow:0 10px 26px rgba(124,108,242,.28)}
+.btn--violet:hover:not(:disabled){box-shadow:0 12px 32px rgba(124,108,242,.4)}
+.btn--green{background:linear-gradient(135deg,#a7ee8f,#57c785);color:#08210f;box-shadow:0 10px 26px rgba(87,199,133,.24)}
+.btn--ghost{background:rgba(255,255,255,.055);border-color:var(--line-strong);color:#f1f2fb}
+.btn--ghost:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.btn--danger{background:rgba(255,122,122,.1);border-color:rgba(255,122,122,.42);color:#ffc7c7}
+.btn--danger:hover:not(:disabled){background:rgba(255,122,122,.18)}
+.btn--small{min-height:44px;padding:8px 13px;font-size:13.5px;border-radius:13px;gap:6px}
+.btn--wide{width:100%}
+.btn--grow{flex:1 1 auto}
+.btn--xl{min-height:64px;font-size:17.5px;border-radius:20px}
+.btn:disabled{opacity:.4;box-shadow:none}
+.back{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  padding:8px 12px;margin-left:-6px;
+  background:transparent;border:0;border-radius:12px;
+  color:var(--muted);font-weight:750;font-size:14px;
+}
+.back:hover{color:#fff;background:rgba(255,255,255,.06)}
+.row-actions{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+@media (min-width:560px){.row-actions{flex-direction:row;flex-wrap:wrap}.row-actions .btn{flex:1 1 180px}}
+
+.notice{
+  display:flex;gap:9px;align-items:flex-start;
+  padding:11px 13px;border-radius:15px;
+  font-size:13.5px;line-height:1.48;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:#dfe2f5;
+}
+.notice--warn{background:rgba(247,198,90,.085);border-color:rgba(247,198,90,.26);color:#f2e2bd}
+.notice--info{background:rgba(110,200,255,.075);border-color:rgba(110,200,255,.22);color:#d4e9ff}
+.notice--ok{background:rgba(142,224,122,.085);border-color:rgba(142,224,122,.26);color:#d6f7ca}
+.voice-note{margin-top:12px}
+.voice-note:empty{display:none}
+
+/* ============================================================
+   Drei-Zeilen-Darstellung
+   ============================================================ */
+.phrase{display:flex;flex-direction:column;gap:10px}
+.phrase-line{
+  padding:11px 14px;border-radius:16px;
+  background:rgba(255,255,255,.038);border:1px solid var(--line);
+}
+.phrase-line--ro{
+  background:linear-gradient(135deg,rgba(247,198,90,.14),rgba(247,198,90,.035));
+  border-color:rgba(247,198,90,.28);
+}
+.phrase-line--de{background:rgba(155,140,255,.07);border-color:rgba(155,140,255,.18)}
+.phrase-line--say{background:rgba(142,224,122,.055);border-color:rgba(142,224,122,.17)}
+.line-label{
+  display:block;margin-bottom:3px;
+  font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);line-height:1.3;
+}
+.phrase-line--ro .line-label{color:var(--gold)}
+.phrase-line--de .line-label{color:#c5bcff}
+.phrase-line--say .line-label{color:#9fe28d}
+.phrase-line p{margin:0;font-size:16px;line-height:1.42;overflow-wrap:anywhere}
+.phrase-line--ro p{font-size:21px;font-weight:850;letter-spacing:-.012em;line-height:1.3;color:#fffaf0}
+.phrase-line--de p{font-weight:600;color:#eceafd}
+.phrase-line--say p{font-weight:750;color:#e9f7e4;letter-spacing:.005em}
+.phrase--hero .phrase-line{padding:14px 15px;border-radius:18px}
+.phrase--hero .phrase-line--ro p{font-size:27px;line-height:1.25}
+.phrase--hero .phrase-line--de p{font-size:20px}
+.phrase--hero .phrase-line--say p{font-size:19px}
+.phrase--compact .phrase-line{padding:8px 11px;border-radius:13px}
+.phrase--compact .phrase-line p{font-size:14.5px}
+.phrase--compact .phrase-line--ro p{font-size:18px}
+.phrase--compact .line-label{font-size:9px}
+.tip{
+  display:flex;gap:8px;align-items:flex-start;
+  padding:9px 12px;border-radius:14px;
+  font-size:13px;line-height:1.48;color:#d9e7f8;
+  background:rgba(110,200,255,.07);border:1px solid rgba(110,200,255,.17);
+}
+.tip strong{color:#eaf4ff}
+.audio-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.audio-row .btn{min-height:56px;padding-left:10px;padding-right:10px}
+
+/* ============================================================
+   Lernen / Start
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:20px;
+  background:
+    radial-gradient(420px 260px at 100% 0%,rgba(247,198,90,.23),transparent 65%),
+    radial-gradient(420px 300px at 0% 100%,rgba(124,108,242,.25),transparent 65%),
+    linear-gradient(150deg,rgba(37,44,94,.96),rgba(17,22,50,.97));
+}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.hero h1{font-size:31px;line-height:1.1;letter-spacing:-.03em;margin:0}
+.hero .lead{max-width:48ch}
+.streak-badge{
+  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:78px;padding:9px 10px;border-radius:20px;
+  background:rgba(9,13,32,.42);border:1px solid rgba(247,198,90,.24);
+  text-align:center;
+}
+.streak-fire{font-size:22px;line-height:1}
+.streak-badge strong{font-size:23px;line-height:1.05;color:var(--gold)}
+.streak-badge small{font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.2}
+.hero-stats{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 14px}
+.stat-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 10px;border-radius:999px;
+  font-size:12px;font-weight:750;color:#e9ebf8;
+  background:rgba(255,255,255,.065);border:1px solid var(--line);
+}
+.next-stage{
+  padding:13px 14px;border-radius:18px;margin-bottom:14px;
+  background:rgba(8,12,30,.38);border:1px solid var(--line);
+}
+.next-stage--done p{margin-top:4px}
+.next-reqs{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.req-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 9px;border-radius:999px;
+  font-size:11.5px;font-weight:750;
+  background:rgba(255,255,255,.06);color:#dfe2f4;
+}
+.req-chip.is-ok{background:rgba(142,224,122,.13);color:#c9f6bc}
+.hero .btn--xl{margin-top:2px}
+.hero-note{font-size:12px;color:var(--muted);margin:9px 2px 0;line-height:1.45}
+.hero-note strong{color:#e4e7f7}
+
+.lesson-grid{display:grid;gap:14px}
+.lesson-card{display:flex;flex-direction:column;gap:13px;padding:18px}
+.lesson-card-top{display:flex;align-items:flex-start;gap:12px}
+.lesson-icon{
+  flex:none;width:52px;height:52px;border-radius:17px;
+  display:grid;place-items:center;font-size:26px;line-height:1;
+  background:rgba(155,140,255,.16);border:1px solid rgba(155,140,255,.25);
+}
+.lesson-card[data-theme="whisper"] .lesson-icon{background:rgba(155,140,255,.18);border-color:rgba(155,140,255,.3)}
+.lesson-card[data-theme="heart"] .lesson-icon{background:rgba(255,135,158,.16);border-color:rgba(255,135,158,.3)}
+.lesson-card[data-theme="talk"] .lesson-icon{background:rgba(110,200,255,.14);border-color:rgba(110,200,255,.28)}
+.lesson-card[data-theme="daily"] .lesson-icon{background:rgba(142,224,122,.14);border-color:rgba(142,224,122,.28)}
+.lesson-head[data-theme="whisper"] .lesson-icon{background:rgba(155,140,255,.18);border-color:rgba(155,140,255,.3)}
+.lesson-head[data-theme="heart"] .lesson-icon{background:rgba(255,135,158,.16);border-color:rgba(255,135,158,.3)}
+.lesson-head[data-theme="talk"] .lesson-icon{background:rgba(110,200,255,.14);border-color:rgba(110,200,255,.28)}
+.lesson-head[data-theme="daily"] .lesson-icon{background:rgba(142,224,122,.14);border-color:rgba(142,224,122,.28)}
+.lesson-card h3{font-size:18px;line-height:1.25;letter-spacing:-.015em;margin:0}
+.lesson-sub{font-size:13px;line-height:1.42;color:var(--muted);margin:3px 0 0}
+.lesson-progress{margin-top:auto}
+.lesson-card .btn{margin-top:2px}
+.guide-card{margin-top:22px}
+.sound-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sound-chip{
+  display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;
+  font-size:12.5px;font-weight:800;color:#ffe2a2;
+  background:rgba(247,198,90,.09);border:1px solid rgba(247,198,90,.2);
+}
+.sound-grid{display:grid;gap:12px;margin-top:14px}
+.sound-card{
+  padding:14px;border-radius:18px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:10px;
+}
+.sound-head{display:flex;align-items:flex-start;gap:10px}
+.sound-symbol{
+  flex:none;min-width:44px;padding:6px 9px;border-radius:12px;text-align:center;
+  background:rgba(247,198,90,.14);border:1px solid rgba(247,198,90,.28);
+  color:var(--gold);font-weight:900;font-size:17px;line-height:1.2;
+}
+.sound-hint{font-size:13px;line-height:1.45;color:#e0e3f5;padding-top:3px}
+.sound-card .row{margin-top:0}
+
+/* ============================================================
+   Lektionsseite
+   ============================================================ */
+.lesson-head{padding:20px;display:flex;flex-direction:column;gap:14px}
+.lesson-head-top{display:flex;gap:13px;align-items:flex-start}
+.lesson-head h1{font-size:25px;line-height:1.16;letter-spacing:-.02em;margin:0}
+.lesson-head .lesson-icon{width:58px;height:58px;font-size:29px}
+.mode-grid{display:grid;gap:12px;margin:16px 0 24px}
+.mode-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  width:100%;min-height:132px;padding:17px;text-align:left;
+  border-radius:22px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(31,38,80,.88),rgba(17,22,50,.92));
+  color:var(--text);box-shadow:0 12px 26px rgba(0,0,0,.2);
+  transition:transform .16s ease,border-color .2s ease,background .2s ease;
+}
+.mode-card:hover{border-color:rgba(247,198,90,.36);transform:translateY(-2px)}
+.mode-card:active{transform:scale(.985)}
+.mode-icon{font-size:25px;line-height:1.1;margin-bottom:3px}
+.mode-card strong{font-size:17.5px;letter-spacing:-.01em;line-height:1.25}
+.mode-card span{font-size:13px;line-height:1.42;color:var(--muted)}
+.mode-card em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--gold);margin-top:auto;padding-top:8px;line-height:1.35}
+.phrase-list{display:grid;gap:13px;align-items:start}
+.phrase-item{padding:15px;border-radius:22px;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.phrase-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.num{font-size:11px;font-weight:850;letter-spacing:.1em;color:var(--muted)}
+.phrase-status{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.status-chip{
+  display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:.03em;
+  background:rgba(255,255,255,.06);color:var(--muted);
+}
+.status-chip--seen{background:rgba(142,224,122,.11);color:#c6f2b8}
+.phrase-item .stars{font-size:16px}
+.phrase-item .row{margin-top:10px}
+
+/* ============================================================
+   Sterne, Ergebnisse, Sprechen
+   ============================================================ */
+.stars{display:inline-flex;align-items:center;gap:4px;line-height:1;font-size:25px;letter-spacing:1px;vertical-align:middle}
+.stars--lg{font-size:36px;gap:6px}
+.star{display:inline-block;color:rgba(255,255,255,.15);text-shadow:none}
+.star.is-on{color:var(--gold);text-shadow:0 0 18px rgba(247,198,90,.36)}
+.stars--pop .star.is-on{animation:starPop .55s cubic-bezier(.2,1.55,.4,1) both;animation-delay:calc(var(--i) * 85ms)}
+.session-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.session-top .pill{margin-left:auto}
+.session-top .pill + .pill{margin-left:0}
+.flash-card{padding:18px;margin-top:2px}
+.flash-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.flash-meta .eyebrow{margin:0;font-size:10.5px;line-height:1.35}
+.best-stars{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:750;color:var(--muted);white-space:nowrap}
+.best-stars .stars{font-size:15px}
+.practice-zone{margin-top:18px}
+.practice-cta{min-height:66px;font-size:18px}
+.practice-hint{font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center;margin:9px 6px 0}
+.listening-box{
+  padding:16px;border-radius:20px;text-align:center;
+  background:linear-gradient(160deg,rgba(155,140,255,.14),rgba(155,140,255,.04));
+  border:1px solid rgba(155,140,255,.32);
+}
+.mic-orb{
+  width:64px;height:64px;border-radius:50%;margin:0 auto 10px;
+  display:grid;place-items:center;font-size:28px;
+  background:radial-gradient(circle at 34% 28%,#d8d0ff,#7c6cf2);
+  box-shadow:0 0 0 0 rgba(155,140,255,.55);
+  animation:pulse 1.45s ease-out infinite;
+}
+.listening-title{font-size:18px;font-weight:850}
+.listening-sub{font-size:13px;color:#d5d8ef;margin:4px 0 9px}
+.live-text{
+  min-height:28px;margin:0 0 12px;padding:6px 10px;border-radius:12px;
+  background:rgba(8,12,30,.36);font-size:15px;font-weight:750;color:#fff;
+  overflow-wrap:anywhere;
+}
+.self-panel{display:flex;flex-direction:column;gap:9px}
+.self-title{font-size:17px;margin:2px 0 0;letter-spacing:-.01em}
+.self-sub{font-size:13.5px;color:var(--muted);margin:0 0 2px;line-height:1.45}
+.self-buttons{display:grid;gap:8px}
+.self-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;min-height:54px;padding:11px 14px;border-radius:16px;
+  background:rgba(255,255,255,.055);border:1px solid var(--line-strong);
+  color:var(--text);font-weight:750;font-size:14.5px;text-align:left;line-height:1.35;
+  transition:background .18s ease,border-color .18s ease,transform .12s ease;
+}
+.self-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(247,198,90,.34)}
+.self-btn:active{transform:scale(.985)}
+.self-btn small{flex:none;font-size:12px;font-weight:850;color:var(--gold);white-space:nowrap}
+.btn--retry{min-height:46px;font-size:13.5px;margin-top:2px}
+.result{
+  padding:15px;border-radius:20px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+}
+.result--great{background:linear-gradient(160deg,rgba(142,224,122,.13),rgba(255,255,255,.025));border-color:rgba(142,224,122,.36)}
+.result--ok{background:linear-gradient(160deg,rgba(247,198,90,.12),rgba(255,255,255,.025));border-color:rgba(247,198,90,.34)}
+.result--low{background:linear-gradient(160deg,rgba(155,140,255,.12),rgba(255,255,255,.025));border-color:rgba(155,140,255,.32)}
+.result-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:11px}
+.result-icon{font-size:30px;line-height:1.1;flex:none}
+.result-score{font-size:25px;font-weight:900;line-height:1.15;letter-spacing:-.015em;color:#fff}
+.result-score--self{font-size:18px;line-height:1.3}
+.score-word{font-size:13px;font-weight:750;color:var(--muted);letter-spacing:0}
+.result-sub{font-size:14px;line-height:1.45;color:#e0e4f6;margin-top:3px}
+.heard{font-size:13.5px;line-height:1.45;color:#e4e7f7;margin:11px 0 0;overflow-wrap:anywhere}
+.heard span{font-weight:800;color:var(--muted);margin-right:4px}
+.word-marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.word-mark{
+  display:inline-flex;align-items:center;padding:5px 9px;border-radius:10px;
+  font-size:13px;font-weight:800;line-height:1.3;border:1px solid transparent;
+}
+.word-mark--hit{background:rgba(142,224,122,.15);border-color:rgba(142,224,122,.3);color:#ccf7bf}
+.word-mark--near{background:rgba(247,198,90,.14);border-color:rgba(247,198,90,.3);color:#ffe2a3}
+.word-mark--miss{background:rgba(255,122,122,.11);border-color:rgba(255,122,122,.28);color:#ffc5c5;text-decoration:line-through;text-decoration-color:rgba(255,122,122,.65)}
+.word-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11px;color:var(--muted);line-height:1.4}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.dot--hit{background:var(--green)}
+.dot--near{background:var(--gold)}
+.dot--miss{background:var(--red)}
+.result-xp{
+  display:inline-flex;align-items:center;margin-top:12px;padding:5px 10px;border-radius:999px;
+  font-size:12.5px;font-weight:850;color:var(--gold);
+  background:rgba(247,198,90,.1);border:1px solid rgba(247,198,90,.22);
+}
+.retry-row{margin-top:10px}
+
+/* ============================================================
+   Quiz
+   ============================================================ */
+.quiz-card,.builder-card{padding:18px;margin-top:2px}
+.quiz-question{font-size:24px;line-height:1.18;letter-spacing:-.02em;margin:2px 0 13px}
+.prompt-de{
+  padding:16px;border-radius:18px;margin-bottom:12px;
+  background:linear-gradient(135deg,rgba(155,140,255,.16),rgba(155,140,255,.045));
+  border:1px solid rgba(155,140,255,.28);
+}
+.prompt-de .line-label{color:#c9c0ff}
+.prompt-de p{margin:3px 0 0;font-size:23px;font-weight:850;line-height:1.28;letter-spacing:-.01em;color:#fbfaff;overflow-wrap:anywhere}
+.quiz-hint{font-size:13px;color:var(--muted);text-align:center;margin:11px 0 0;line-height:1.45}
+.options{display:grid;gap:10px;margin-top:16px}
+.option{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:56px;
+  padding:12px 14px;border-radius:16px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-strong);
+  color:var(--text);font-size:16px;font-weight:750;line-height:1.36;text-align:left;
+  transition:background .18s ease,border-color .18s ease,transform .12s ease,opacity .2s ease;
+}
+.option:hover:not(:disabled){background:rgba(255,255,255,.1);border-color:rgba(247,198,90,.32)}
+.option:active:not(:disabled){transform:scale(.99)}
+.option:disabled{cursor:default;opacity:.62}
+.option--correct{background:rgba(142,224,122,.15)!important;border-color:rgba(142,224,122,.58)!important;color:#e4ffdc!important;opacity:1!important}
+.option--wrong{background:rgba(255,122,122,.12)!important;border-color:rgba(255,122,122,.52)!important;color:#ffd6d6!important;opacity:1!important}
+.opt-mark{margin-left:auto;flex:none;font-size:18px;font-weight:900;line-height:1}
+.reveal{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.feedback{
+  padding:11px 13px;border-radius:15px;
+  font-size:14px;font-weight:750;line-height:1.45;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+}
+.feedback.good{background:rgba(142,224,122,.11);border-color:rgba(142,224,122,.3);color:#d8f8ce}
+.feedback.bad{background:rgba(255,122,122,.1);border-color:rgba(255,122,122,.28);color:#ffd3d3}
+
+/* ============================================================
+   Satzbau
+   ============================================================ */
+.answer-zone{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  min-height:70px;padding:12px;margin:14px 0 12px;border-radius:18px;
+  background:rgba(5,8,24,.32);border:1.5px dashed rgba(255,255,255,.2);
+}
+.answer-zone .placeholder{font-size:13.5px;color:var(--muted);padding:4px 2px;line-height:1.4}
+.answer-zone--solved{border-style:solid;border-color:rgba(142,224,122,.35);background:rgba(142,224,122,.07)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;margin-bottom:14px}
+.token{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:46px;padding:9px 14px;border-radius:13px;
+  background:linear-gradient(160deg,rgba(247,198,90,.19),rgba(247,198,90,.075));
+  border:1px solid rgba(247,198,90,.34);
+  color:#fff5df;font-size:16px;font-weight:850;line-height:1.2;
+  transition:transform .12s ease,background .18s ease;
+}
+.token:hover{background:rgba(247,198,90,.26)}
+.token:active{transform:scale(.95)}
+.token--placed{background:rgba(155,140,255,.19);border-color:rgba(155,140,255,.42);color:#f0ebff}
+.answer-zone--solved .token{background:rgba(142,224,122,.15);border-color:rgba(142,224,122,.4);color:#e4ffdc}
+.shake{animation:shake .4s ease}
+.builder-actions{display:flex;gap:10px;flex-wrap:wrap}
+.builder-actions .btn--grow{flex:1 1 160px}
+.builder-card .reveal{margin-top:14px}
+.builder-card .feedback{margin-top:0}
+
+/* ============================================================
+   Zusammenfassung
+   ============================================================ */
+.summary{text-align:center;padding:28px 18px;margin-top:6px}
+.summary-emoji{font-size:54px;line-height:1;margin-bottom:5px}
+.summary .eyebrow{margin-bottom:4px}
+.summary h1{font-size:30px;line-height:1.12;letter-spacing:-.025em;margin:2px 0 8px}
+.summary-lead{font-size:17px;font-weight:750;color:#fff;margin:0 auto 8px;max-width:36ch;line-height:1.4}
+.summary .muted{max-width:46ch;margin:12px auto 0;font-size:14px;line-height:1.55}
+.record-badge{
+  display:inline-flex;align-items:center;gap:6px;margin:2px auto 10px;padding:7px 12px;border-radius:999px;
+  font-size:13.5px;font-weight:850;color:#2a1b00;background:linear-gradient(135deg,#ffd36a,#ffb13d);
+  box-shadow:0 8px 22px rgba(247,198,90,.24);
+}
+.summary-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:17px 0 4px}
+.summary-stat{
+  flex:1 1 98px;min-width:96px;max-width:180px;padding:11px 8px;border-radius:16px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+}
+.summary-stat b{display:block;font-size:21px;font-weight:900;line-height:1.2;color:var(--gold)}
+.summary-stat span{display:block;font-size:11.5px;line-height:1.3;color:var(--muted);font-weight:700;margin-top:2px}
+.summary-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+
+/* ============================================================
+   Challenge
+   ============================================================ */
+.challenge-intro{position:relative;overflow:hidden;padding:22px 20px;background:
+  radial-gradient(460px 280px at 100% 0%,rgba(247,198,90,.2),transparent 65%),
+  radial-gradient(420px 280px at 0% 100%,rgba(155,140,255,.22),transparent 65%),
+  linear-gradient(150deg,rgba(35,42,90,.95),rgba(17,22,49,.97));}
+.challenge-hero-emoji{font-size:40px;line-height:1;margin-bottom:6px}
+.challenge-intro h1{font-size:29px;line-height:1.12;letter-spacing:-.025em;margin:0 0 8px;max-width:18ch}
+.rule-grid{display:grid;gap:9px;margin:16px 0}
+.rule{
+  display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:16px;
+  background:rgba(8,12,30,.32);border:1px solid var(--line);
+}
+.rule>span{font-size:19px;line-height:1.3;flex:none}
+.rule strong{display:block;font-size:14px;line-height:1.35}
+.rule p{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:2px}
+.best-box{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;
+  padding:12px;border-radius:18px;background:rgba(8,12,30,.36);border:1px solid var(--line);
+}
+.best-box>div{min-width:0}
+.best-box span{display:block;font-size:10.5px;font-weight:750;color:var(--muted);line-height:1.3}
+.best-box strong{display:block;font-size:16px;font-weight:850;color:#fff;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.challenge-intro .btn--xl{margin-top:4px}
+.challenge-hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.hud-box{
+  padding:9px 6px;border-radius:16px;text-align:center;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+  transition:background .2s ease,border-color .2s ease;
+}
+.hud-box b{display:block;font-size:20px;font-weight:900;line-height:1.2;color:#fff}
+.hud-box span{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.hud-box--urgent{background:rgba(255,122,122,.1);border-color:rgba(255,122,122,.4)}
+.hud-box--urgent b{color:#ffb0b0}
+.challenge-play .bar--session{margin-bottom:12px}
+.result-points{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.result-points strong{font-size:16px;font-weight:900;color:var(--gold)}
+.result-points span{font-size:12px;font-weight:700;color:var(--muted)}
+.challenge-play .btn--xl{margin-top:12px}
+
+/* ============================================================
+   Grammatik
+   ============================================================ */
+.accordion{display:flex;flex-direction:column;gap:12px}
+.acc{padding:0;overflow:hidden}
+.acc-h{margin:0;font-size:inherit}
+.acc-toggle{
+  display:flex;align-items:center;gap:11px;width:100%;min-height:64px;
+  padding:15px 16px;background:transparent;border:0;text-align:left;color:var(--text);
+}
+.acc-toggle:hover{background:rgba(255,255,255,.035)}
+.acc-icon{flex:none;font-size:22px;line-height:1;width:30px;text-align:center}
+.acc-title{flex:1;font-size:16.5px;font-weight:850;line-height:1.3;letter-spacing:-.01em}
+.acc-chevron{flex:none;font-size:11px;color:var(--muted)}
+.acc.is-open .acc-chevron{color:var(--gold)}
+.acc-body{padding:0 16px 18px;border-top:1px solid var(--line);padding-top:15px}
+.acc-intro{font-size:14.5px;line-height:1.6;color:#d9dcef;margin-bottom:11px}
+.rule-list{display:flex;flex-direction:column;gap:7px;margin:10px 0 4px}
+.rule-list li{
+  position:relative;padding-left:17px;
+  font-size:13.5px;line-height:1.56;color:#d5d9ee;
+}
+.rule-list li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.conj-grid{display:grid;gap:11px;margin:13px 0 4px}
+.conj-card{padding:13px;border-radius:17px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.conj-card h3{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+.conj-card li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(255,255,255,.05);font-size:13.5px;line-height:1.4}
+.conj-card li:first-child{border-top:0;padding-top:0}
+.conj-card li span:first-child{font-weight:800;color:#fff3dc}
+.conj-card li span:last-child{color:var(--muted);text-align:right}
+.mini-head{font-size:14px;font-weight:850;letter-spacing:.01em;margin:17px 0 9px;color:#fff}
+.grammar-examples{display:flex;flex-direction:column;gap:11px}
+.example{padding:13px;border-radius:19px}
+.example-audio{margin-top:10px}
+.acc .sound-grid{margin-top:4px;margin-bottom:6px}
+
+/* ============================================================
+   Fortschritt
+   ============================================================ */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.stat-card{
+  display:flex;flex-direction:column;gap:1px;padding:13px;
+  border-radius:19px;background:rgba(255,255,255,.045);border:1px solid var(--line);
+  min-width:0;
+}
+.stat-card>span{font-size:19px;line-height:1.2}
+.stat-card b{font-size:21px;font-weight:900;line-height:1.25;color:#fff;letter-spacing:-.015em;overflow-wrap:anywhere}
+.stat-card small{font-size:11.5px;line-height:1.38;color:var(--muted);font-weight:700;margin-top:2px}
+.stage-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.stage{
+  display:grid;grid-template-columns:42px 1fr;gap:11px;padding:13px;border-radius:19px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+}
+.stage--done{border-color:rgba(142,224,122,.22)}
+.stage--current{border-color:rgba(247,198,90,.5);background:linear-gradient(140deg,rgba(247,198,90,.12),rgba(255,255,255,.025))}
+.stage-num{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);color:var(--muted);font-weight:900;font-size:16px;
+}
+.stage--done .stage-num{background:rgba(142,224,122,.16);color:#c9f6bc}
+.stage--current .stage-num{background:linear-gradient(135deg,#ffd36a,#ffb13d);color:#241603}
+.stage-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15.5px;font-weight:850;line-height:1.3;letter-spacing:-.01em}
+.stage-state{flex:none;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.stage--current .stage-state{color:var(--gold)}
+.stage--done .stage-state{color:var(--green)}
+.stage-desc{font-size:12.5px;line-height:1.45;color:var(--muted);margin:3px 0 0}
+.stage-reqs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.progress-lessons{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.progress-lesson-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:750;margin-bottom:6px;line-height:1.4}
+.progress-lesson-head .muted{font-weight:650;font-size:12.5px}
+.level-note{font-size:13.5px;line-height:1.55;color:#d6daee;margin:8px 0 0}
+.settings-layout{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.settings-layout .settings-card{margin-top:0}
+
+/* ============================================================
+   Einstellungen
+   ============================================================ */
+.settings-card{padding:4px 18px;margin-top:14px}
+.setting-row{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.setting-row:last-child{border-bottom:0}
+.setting-row--inline{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
+.setting-label{display:block;font-size:15px;font-weight:850;line-height:1.35;letter-spacing:-.005em}
+.setting-hint{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:3px}
+.select{
+  width:100%;min-height:50px;padding:10px 38px 10px 12px;border-radius:14px;
+  background-color:#111636;border:1px solid var(--line-strong);color:var(--text);
+  font-size:14.5px;font-weight:650;
+  appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.select:disabled{opacity:.55}
+.range-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.range-val{font-size:13px;font-weight:850;color:var(--gold);white-space:nowrap}
+input[type=range]{
+  width:100%;height:44px;margin:0;padding:0;
+  accent-color:var(--gold);background:transparent;cursor:pointer;
+}
+.switch{
+  flex:none;position:relative;width:64px;height:44px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid var(--line-strong);
+  transition:background .2s ease,border-color .2s ease;
+}
+.switch::after{
+  content:"";position:absolute;top:5px;left:5px;width:32px;height:32px;border-radius:50%;
+  background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.2,1.3,.4,1);
+}
+.switch[aria-checked="true"]{background:linear-gradient(135deg,var(--green-2),var(--green));border-color:transparent}
+.switch[aria-checked="true"]::after{transform:translateX(22px)}
+.support-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.support-item{display:flex;gap:10px;align-items:flex-start;padding:12px 13px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.support-dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--muted);box-shadow:0 0 0 4px rgba(255,255,255,.05)}
+.support-dot--ok{background:var(--green)}
+.support-dot--warn{background:var(--gold)}
+.support-dot--bad{background:var(--red)}
+.support-item strong{display:block;font-size:13.5px;line-height:1.35}
+.support-item p{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.about-note{font-size:12px;line-height:1.55;color:var(--muted);margin:12px 2px 0}
+
+/* ============================================================
+   Tab-Leiste, Toast, Modal
+   ============================================================ */
+.tabbar{
+  position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;
+  width:min(calc(100% - 16px),660px);
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
+  padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(15,20,46,.94);
+  border:1px solid var(--line-strong);border-radius:26px;
+  box-shadow:0 18px 50px rgba(0,0,0,.55);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-width:0;min-height:58px;padding:6px 2px;border:0;border-radius:19px;
+  background:transparent;color:var(--muted);
+  font-size:clamp(9.5px,2.7vw,11.5px);font-weight:750;line-height:1.15;white-space:nowrap;
+  transition:background .2s ease,color .2s ease,transform .12s ease;
+}
+.tab-icon{font-size:20px;line-height:1}
+.tab:hover{color:#fff;background:rgba(255,255,255,.05)}
+.tab.is-active{
+  color:#241603;
+  background:linear-gradient(135deg,#ffd36a,#ffb13d);
+  box-shadow:0 8px 20px rgba(255,184,66,.28);
+}
+.tab:active{transform:scale(.97)}
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom));z-index:90;
+  max-width:min(90vw,440px);padding:11px 16px;border-radius:15px;
+  background:#242b5a;border:1px solid var(--line-strong);color:#fff;
+  font-size:13.5px;font-weight:750;line-height:1.4;text-align:center;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transform:translate(-50%,12px);
+  transition:opacity .2s ease,transform .2s ease;
+}
+.toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;
+  padding:14px;background:rgba(4,6,16,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.modal{
+  width:min(100%,470px);max-height:88vh;overflow-y:auto;padding:22px;
+  background:linear-gradient(160deg,#1c234e,#141936);
+  border:1px solid var(--line-strong);border-radius:24px;
+  box-shadow:0 30px 80px rgba(0,0,0,.65);
+  animation:rise .24s ease both;
+}
+.modal h2{font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:0 0 8px}
+.modal p{font-size:14px;line-height:1.55;color:#d5d9ee;margin:0 0 10px}
+.modal-actions{display:flex;flex-direction:column-reverse;gap:9px;margin-top:16px}
+.modal-actions .btn{width:100%}
+
+/* ============================================================
+   Animationen
+   ============================================================ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(155,140,255,.55)}
+  70%{box-shadow:0 0 0 20px rgba(155,140,255,0)}
+  100%{box-shadow:0 0 0 0 rgba(155,140,255,0)}
+}
+@keyframes starPop{
+  0%{transform:scale(0) rotate(-28deg);opacity:0}
+  68%{transform:scale(1.38) rotate(7deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(5px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(3px)}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (min-width:560px){
+  .modal-backdrop{align-items:center}
+  .modal-actions{flex-direction:row;justify-content:flex-end}
+  .modal-actions .btn{width:auto}
+  .stat-grid{grid-template-columns:repeat(3,1fr)}
+  .rule-grid{grid-template-columns:1fr}
+}
+@media (min-width:720px){
+  .app{padding:24px 24px calc(var(--tabbar-h) + 52px + env(safe-area-inset-bottom))}
+  .topbar{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+  .brand-name{font-size:21px}
+  .hud-pill{min-height:42px;padding:7px 13px;font-size:13px}
+  .hero{padding:28px}
+  .hero h1{font-size:38px}
+  .hero .lead{font-size:16.5px}
+  .lesson-grid{grid-template-columns:repeat(2,1fr)}
+  .mode-grid{grid-template-columns:repeat(3,1fr);margin:18px 0 28px}
+  .mode-card{min-height:152px;padding:19px}
+  .phrase-list{grid-template-columns:repeat(2,1fr)}
+  .sound-grid{grid-template-columns:repeat(2,1fr)}
+  .flash-card{padding:26px}
+  .quiz-card,.builder-card{padding:26px}
+  .quiz-question{font-size:28px}
+  .prompt-de p{font-size:26px}
+  .phrase--hero .phrase-line{padding:16px 18px}
+  .phrase--hero .phrase-line--ro p{font-size:30px}
+  .phrase--hero .phrase-line--de p{font-size:21px}
+  .phrase--hero .phrase-line--say p{font-size:20px}
+  .summary{padding:38px 28px}
+  .summary h1{font-size:36px}
+  .challenge-intro{padding:30px}
+  .challenge-intro h1{font-size:36px}
+  .rule-grid{grid-template-columns:repeat(3,1fr)}
+  .acc-toggle{padding:18px 20px}
+  .acc-body{padding:0 20px 22px}
+  .conj-grid{grid-template-columns:repeat(2,1fr)}
+  .settings-card{padding:4px 24px}
+  .section-head h2{font-size:22px}
+  .page-head h1{font-size:34px}
+  .settings-layout{display:grid;grid-template-columns:1.06fr .94fr;gap:18px;align-items:start;margin-top:14px}
+  .settings-layout .settings-card{margin-top:0}
+  .support-item{padding:14px}
+  .page-head--wide .lead{font-size:16px}
+  .tab{font-size:12px}
+  .tab-icon{font-size:21px}
+}
+@media (min-width:900px){
+  .options{grid-template-columns:repeat(2,1fr)}
+  .stage-list{display:grid;grid-template-columns:repeat(2,1fr);align-items:stretch}
+  .stage:first-child{grid-column:1 / -1}
+  .stat-grid{grid-template-columns:repeat(6,1fr)}
+  .stat-card{padding:14px 12px}
+}
+@media (max-width:380px){
+  .app{padding-left:12px;padding-right:12px}
+  .phrase--hero .phrase-line--ro p{font-size:24px}
+  .hero h1{font-size:28px}
+  .streak-badge{min-width:68px}
+  .tabbar{width:calc(100% - 10px)}
+  .card{padding:16px}
+  .flash-card,.quiz-card,.builder-card{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Direkt zum Inhalt</a>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand" aria-label="Română pentru Ron – Rumänisch lernen">
+      <div class="brand-mark" aria-hidden="true">RO</div>
+      <div class="brand-text">
+        <div class="brand-name">Română pentru Ron</div>
+        <div class="brand-sub">Hören · Nachsprechen · Sprechen</div>
+      </div>
+    </div>
+    <div class="hud" id="hud" aria-label="Dein Fortschritt"></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Hauptnavigation"></nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
+<noscript>
+  <div style="max-width:640px;margin:24px auto;padding:18px;border-radius:16px;background:#171d42;color:#f7f3ea;font-family:sans-serif">
+    Diese App braucht JavaScript. Bitte aktiviere JavaScript in deinem Browser und lade die Seite neu.
+  </div>
+</noscript>
+<script>
+"use strict";
+/* ============================================================
+   DATEN: Lektionen, Aussprache-Hilfen, Grammatik, Stufen
+   ============================================================ */
+const DATA = {
+  stages: [
+    { n: 1, title: "Erste Worte", desc: "Ankommen, zuhören und die ersten Sätze laut sagen.", xp: 0, secure: 0 },
+    { n: 2, title: "Laut & klar", desc: "Acht Karten sicher aussprechen – hören, nachsprechen, trauen.", xp: 80, secure: 8 },
+    { n: 3, title: "Mitten im Alltag", desc: "Kurze Sätze und Reaktionen sitzen sicher.", xp: 200, secure: 24 },
+    { n: 4, title: "Gefühle zeigen", desc: "Über Schwärmerei und Meinungen sprechen.", xp: 380, secure: 40 },
+    { n: 5, title: "Ron auf Rumänisch", desc: "Zuraunen, flirten, mitreden – der ganze Alltag.", xp: 600, secure: 56 }
+  ],
+
+  lessons: [
+    {
+      id: "zuraunen",
+      title: "Schnell was zuraunen",
+      shortTitle: "Zuraunen",
+      subtitle: "Geheim bleiben, leise reden, schnell losgehen",
+      icon: "🤫",
+      theme: "whisper",
+      entries: [
+        { ro: "Psst, vino mai aproape.", de: "Psst, komm näher.", say: "pst, WI-no mai a-PROA-pe.", tip: "v klingt wie deutsches w. aproape = ‚a-PROA-pe‘." },
+        { ro: "Vorbește mai încet, te rog.", de: "Sprich bitte leiser.", say: "wor-BESCH-te mai ûn-TSCHET, te rog.", tip: "ș = sch, ce = tsche. û steht für das dumpfe î." },
+        { ro: "Nu spune nimănui, te rog.", de: "Sag es bitte niemandem.", say: "nu SPU-ne ni-mă-NUI, te rog.", tip: "ă klingt wie ein kurzes, dumpfes e (wie am Ende von „bitte“)." },
+        { ro: "E secretul nostru.", de: "Es ist unser Geheimnis.", say: "je se-KRE-tul NOS-tru.", tip: "Am Wortanfang klingt e wie „je“: E = je. ce = tsche." },
+        { ro: "Taci puțin, te rog.", de: "Sei bitte kurz still.", say: "tatsch pu-ZIN, te rog.", tip: "ț klingt wie z in „Zahl“. ci am Wortende klingt wie „tsch“." },
+        { ro: "Fii atent!", de: "Pass auf! (zu einem Mann)", say: "fii a-TENT!", tip: "fii klingt wie „fih“ mit langem i. Zu einer Frau sagst du: Fii atentă!" },
+        { ro: "Hai, repede, că vine cineva!", de: "Komm, schnell, da kommt jemand!", say: "hai, RE-pe-de, kă WI-ne tschi-ne-WA!", tip: "că = „kă“; ce/ci = tsche/tschi; cineva = „tschi-ne-WA“." },
+        { ro: "Pleacă repede, te rog.", de: "Geh bitte schnell.", say: "PLEA-kă RE-pe-de, te rog.", tip: "ea klingt wie „ja“: pleacă = „PLEA-kă“." },
+        { ro: "Ne vedem după colț.", de: "Wir treffen uns hinter der Ecke.", say: "ne we-DEM du-pă kolz.", tip: "ț klingt wie z in „Zahl“; v wie w." },
+        { ro: "Nu face zgomot!", de: "Mach keinen Lärm!", say: "nu FA-tsche sgo-MOT!", tip: "z klingt wie weiches s in „Rose“; ce = tsche." },
+        { ro: "Ține minte ce ți-am spus.", de: "Merk dir, was ich dir gesagt habe.", say: "ZI-ne MIN-te tsche zi-am spus.", tip: "ț = z; ți = zi; ce = tsche." },
+        { ro: "Rămâne între noi.", de: "Das bleibt unter uns.", say: "ră-MÛ-ne ÛN-tre noi.", tip: "â und î klingen gleich: dumpfes „û“. Betonung auf MÛ." },
+        { ro: "Ascultă, dar nu spune nimănui.", de: "Hör zu, aber sag es niemandem.", say: "as-KUL-tă, dar nu SPU-ne ni-mă-NUI.", tip: "ascultă = „as-KUL-tă“, Betonung auf kul." },
+        { ro: "Hai să ieșim repede din casă.", de: "Komm, lass uns schnell aus dem Haus gehen.", say: "hai să je-SCHIM RE-pe-de din KA-să.", tip: "ie am Wortanfang klingt wie „je“; ș = sch." },
+        { ro: "Stai lângă mine.", de: "Bleib neben mir.", say: "s-TAI LÛN-gă MI-ne.", tip: "st getrennt sprechen: s-tai (nicht „schtai“). â = dumpfes „û“." },
+        { ro: "Nu-i spune!", de: "Sag es nicht weiter!", say: "nu-i SPU-ne!", tip: "nu-i sprichst du in einem Rutsch, etwa wie „nui“." }
+      ]
+    },
+    {
+      id: "verliebt",
+      title: "Verliebtsein & Schwärmerei",
+      shortTitle: "Verliebt",
+      subtitle: "Jemanden süß finden, nervös sein, Komplimente machen",
+      icon: "💛",
+      theme: "heart",
+      entries: [
+        { ro: "Ești foarte drăguță.", de: "Du bist sehr süß.", say: "jescht FOAR-te dră-GU-ză.", tip: "Zu einem Mann: Ești foarte drăguț! (dră-GUZ). ești = „jescht“." },
+        { ro: "Îmi place mult de tine.", de: "Ich mag dich sehr.", say: "ûmi PLA-tsche mult de TI-ne.", tip: "îmi = dumpfes „ûmi“; place = „PLA-tsche“." },
+        { ro: "Îmi place de el.", de: "Ich stehe auf ihn.", say: "ûmi PLA-tsche de jel.", tip: "„îmi place de cineva“ heißt: Ich finde jemanden toll." },
+        { ro: "Mă faci nervos.", de: "Du machst mich nervös.", say: "mă fatsch ner-VOS.", tip: "faci = „fatsch“. Eine Frau sagt: Mă faci nervoasă." },
+        { ro: "Am emoții.", de: "Ich habe Herzklopfen.", say: "am e-MO-zi-i.", tip: "emoții = „e-MO-zi-i“ (ț wie z)." },
+        { ro: "Îmi bate inima tare.", de: "Mein Herz klopft laut.", say: "ûmi BA-te I-ni-ma TA-re.", tip: "inima = „I-ni-ma“." },
+        { ro: "Mă uit la tine.", de: "Ich schaue dich an.", say: "mă UIT la TI-ne.", tip: "uit ist ein einziger Laut, etwa wie „u-it“ in einem Rutsch." },
+        { ro: "Te uiți la mine?", de: "Schaust du mich an?", say: "te UI-zi la MI-ne?", tip: "uiți = „UI-zi“; das letzte i hörst du kaum." },
+        { ro: "Zâmbești atât de frumos.", de: "Du lächelst so schön.", say: "sâm-BESCHTI a-TÛT de fru-MOS.", tip: "z klingt wie weiches s in „Rose“; â = dumpfes „û“." },
+        { ro: "Ai ochi frumoși.", de: "Du hast schöne Augen.", say: "ai ok fru-MOSCH.", tip: "ochi = „ok“; ș = sch." },
+        { ro: "Ești tare simpatic.", de: "Du bist total sympathisch.", say: "jescht TA-re sim-PA-tik.", tip: "Zu einer Frau: Ești tare simpatică. tare heißt hier „total“." },
+        { ro: "Mă simt bine lângă tine.", de: "Ich fühle mich wohl bei dir.", say: "mă simt BI-ne LÛN-gă TI-ne.", tip: "lângă = „LÛN-gă“ mit dumpfem â." },
+        { ro: "Vrei să bem o cafea?", de: "Willst du einen Kaffee mit mir trinken?", say: "wrei să bem o ca-FEA?", tip: "v wie w; cafea = „ca-FEA“." },
+        { ro: "Îmi place să petrec timpul cu tine.", de: "Ich verbringe gern Zeit mit dir.", say: "ûmi PLA-tsche să pe-TREK TIM-pul ku TI-ne.", tip: "petrec = „pe-TREK“; c am Wortende klingt wie k." },
+        { ro: "Ești totul pentru mine.", de: "Du bist alles für mich.", say: "jescht TO-tul PEN-tru MI-ne.", tip: "totul = „TO-tul“; pentru = „PEN-tru“." },
+        { ro: "Vreau să te cunosc mai bine.", de: "Ich möchte dich besser kennenlernen.", say: "wreu să te ku-NOSK mai BI-ne.", tip: "vreau = „wreu“; cunosc = „ku-NOSK“." }
+      ]
+    },
+    {
+      id: "meinung",
+      title: "Meinung sagen & über Leute reden",
+      shortTitle: "Meinung",
+      subtitle: "Locker und respektvoll sagen, was du denkst",
+      icon: "💬",
+      theme: "talk",
+      entries: [
+        { ro: "După părerea mea, e o idee bună.", de: "Meiner Meinung nach ist es eine gute Idee.", say: "DU-pă pă-RE-rea mea, je o i-DE-e BU-nă.", tip: "e klingt wie „je“; părerea = „pă-RE-rea“." },
+        { ro: "Cred că ai dreptate.", de: "Ich glaube, du hast recht.", say: "kred kă ai drep-TA-te.", tip: "că = „kă“; dreptate = „drep-TA-te“." },
+        { ro: "Nu sunt de acord.", de: "Ich bin nicht einverstanden.", say: "nu ssunt de a-KORD.", tip: "acord = „a-KORD“, Betonung auf der letzten Silbe." },
+        { ro: "Mi se pare cam mult.", de: "Ich finde das etwas übertrieben.", say: "mi se PA-re kam mult.", tip: "cam heißt hier „etwas“; mult = „mult“." },
+        { ro: "Este interesant, dar nu e chiar pe gustul meu.", de: "Es ist interessant, aber nicht ganz mein Geschmack.", say: "JES-te in-te-re-SANT, dar nu je kjar pe GUS-tul meu.", tip: "chiar = „kjar“ (ch wie k); gustul = „GUS-tul“." },
+        { ro: "Fiecare cu părerea lui.", de: "Jeder hat seine eigene Meinung.", say: "fie-KA-re ku pă-RE-rea lui.", tip: "fiecare = „fie-KA-re“, Betonung auf ca." },
+        { ro: "Îmi place cum gândește.", de: "Ich mag, wie er/sie denkt.", say: "ûmi PLA-tsche kum gûn-DESCH-te.", tip: "gândește = „gûn-DESCH-te“; ș = sch." },
+        { ro: "E de treabă.", de: "Er/sie ist nett und in Ordnung.", say: "je de TREA-bă.", tip: "de treabă ist umgangssprachlich für „nett, okay“." },
+        { ro: "Nu e genul meu.", de: "Er/sie ist nicht mein Typ.", say: "nu je DSCHEN-ul meu.", tip: "ge klingt wie „dsch“ in „Dschungel“." },
+        { ro: "Se poartă foarte frumos.", de: "Er/sie benimmt sich sehr nett.", say: "se POAR-tă FOAR-te fru-MOS.", tip: "poartă = „POAR-tă“; frumos = „fru-MOS“." },
+        { ro: "Mie mi se pare cam ciudat.", de: "Ich finde das etwas seltsam.", say: "MI-e mi se PA-re kam tschu-DAT.", tip: "ci = tschi/tschu; ciudat = „tschu-DAT“." },
+        { ro: "Sunt perfect de acord cu tine.", de: "Ich stimme dir völlig zu.", say: "ssunt per-FEKT de a-KORD ku TI-ne.", tip: "perfect = „per-FEKT“; s ist immer scharf wie in „Kuss“." },
+        { ro: "Hai să vorbim deschis despre asta.", de: "Lass uns offen darüber sprechen.", say: "hai să wor-BIM des-KIS DES-pre AS-ta.", tip: "deschis = „des-KIS“ (sch = sk); vorbim = „wor-BIM“." },
+        { ro: "Eu vorbesc deschis, dar cu respect.", de: "Ich rede offen, aber mit Respekt.", say: "jeu wor-BESK des-KIS, dar ku res-PEKT.", tip: "eu klingt wie „jeu“; vorbesc = „wor-BESK“." },
+        { ro: "Are dreptate, chiar dacă nu-mi place.", de: "Er/sie hat recht, auch wenn es mir nicht gefällt.", say: "A-re drep-TA-te, kjar DA-kă nu-mi PLA-tsche.", tip: "chiar dacă = „kjar DA-kă“ (auch wenn)." },
+        { ro: "Asta spune multe.", de: "Das sagt viel aus.", say: "AS-ta SPU-ne MUL-te.", tip: "spune = „SPU-ne“; multe = „MUL-te“." }
+      ]
+    },
+    {
+      id: "alltag",
+      title: "Kurze Alltagssätze & Reaktionen",
+      shortTitle: "Alltag",
+      subtitle: "Ja, nein, krass, warte kurz, komm mit",
+      icon: "⚡",
+      theme: "daily",
+      entries: [
+        { ro: "Da.", de: "Ja.", say: "da.", tip: "Klingt genau wie im Deutschen." },
+        { ro: "Nu.", de: "Nein.", say: "nu.", tip: "Kurz und klar; u wie deutsches u." },
+        { ro: "Bine.", de: "Gut / Okay.", say: "BI-ne.", tip: "Betonung auf der ersten Silbe." },
+        { ro: "Mulțumesc frumos.", de: "Vielen Dank.", say: "mul-zu-MESK fru-MOS.", tip: "ț = z; sc am Ende klingt wie sk." },
+        { ro: "Cu plăcere.", de: "Gern geschehen.", say: "ku plă-TSCHE-re.", tip: "ce klingt wie „tsche“." },
+        { ro: "Scuze.", de: "Entschuldigung.", say: "s-KU-se.", tip: "sc = sk; z klingt wie weiches s in „Rose“." },
+        { ro: "Nu-i nimic.", de: "Kein Problem / Macht nichts.", say: "nu-i ni-MIK.", tip: "c am Wortende klingt wie k." },
+        { ro: "Ce faci?", de: "Was machst du?", say: "tsche FATSCH?", tip: "ce = tsche; faci = fatsch." },
+        { ro: "Sunt bine, mulțumesc.", de: "Mir geht es gut, danke.", say: "ssunt BI-ne, mul-zu-MESK.", tip: "s ist immer scharf wie in „Kuss“." },
+        { ro: "Stai puțin!", de: "Warte kurz!", say: "s-TAI pu-ZIN!", tip: "st getrennt: s-tai, nicht schtai. ț = z." },
+        { ro: "Vino cu mine!", de: "Komm mit!", say: "WI-no ku MI-ne!", tip: "v wie w; cu = ku." },
+        { ro: "Serios?", de: "Im Ernst? / Krass?", say: "se-ri-OS?", tip: "Betonung auf os. Passt, wenn du überrascht bist." },
+        { ro: "Este adevărat?", de: "Stimmt das?", say: "JES-te a-de-wă-RAT?", tip: "v wie w; adevărat = „a-de-wă-RAT“." },
+        { ro: "Nu știu.", de: "Ich weiß nicht.", say: "nu schtiu.", tip: "ș = sch; știu = „schtiu“." },
+        { ro: "Bineînțeles.", de: "Natürlich.", say: "BI-ne-ûn-ze-LES.", tip: "û steht für î; ț = z." },
+        { ro: "Pe curând!", de: "Bis bald!", say: "pe ku-RÛND!", tip: "â = dumpfes „û“." },
+        { ro: "Bună ziua!", de: "Guten Tag!", say: "BU-nă SI-ua!", tip: "Bună = „BU-nă“; ziua = „SI-ua“ (z wie weiches s)." },
+        { ro: "Ce mai faci?", de: "Wie geht's?", say: "tsche mai FATSCH?", tip: "ce = tsche; faci = fatsch. Unter Freunden locker." }
+      ]
+    }
+  ],
+
+  soundTips: [
+    { sound: "ă", hint: "Kurzes, dumpfes e wie am Ende von „bitte“. Nicht wie ein volles a sprechen.", example: { ro: "Bună!", de: "Hallo!", say: "BU-nă!", tip: "ă steht in der Lesehilfe für diesen kurzen, entspannten Laut." } },
+    { sound: "â / î", hint: "Beide klingen gleich: ein dumpfes, dunkles u. In der Lesehilfe steht dafür û.", example: { ro: "Rămâne între noi.", de: "Das bleibt unter uns.", say: "ră-MÛ-ne ÛN-tre noi.", tip: "â und î werden im Rumänischen gleich ausgesprochen." } },
+    { sound: "ș", hint: "Klingt wie deutsches sch.", example: { ro: "Nu știu.", de: "Ich weiß nicht.", say: "nu schtiu.", tip: "știu = „schtiu“." } },
+    { sound: "ț", hint: "Klingt wie deutsches z in „Zahl“.", example: { ro: "Stai puțin!", de: "Warte kurz!", say: "s-TAI pu-ZIN!", tip: "ț = z; st am Wortanfang getrennt sprechen: s-tai." } },
+    { sound: "ce / ci", hint: "Klingen wie tsche und tschi. Das i am Ende ist oft sehr kurz.", example: { ro: "Ce faci?", de: "Was machst du?", say: "tsche FATSCH?", tip: "ce = tsche; faci = fatsch." } },
+    { sound: "ge / gi", hint: "Klingen wie dsche und dschi, ähnlich wie am Anfang von „Dschungel“.", example: { ro: "Nu e genul meu.", de: "Er/sie ist nicht mein Typ.", say: "nu je DSCHEN-ul meu.", tip: "genul = „DSCHEN-ul“." } },
+    { sound: "che / chi", hint: "Hier wird ch wie k gesprochen: ke und ki.", example: { ro: "Chiar?", de: "Wirklich?", say: "kjar?", tip: "chi = ki; chiar klingt wie „kjar“." } }
+  ],
+
+  pronRules: [
+    "GROSS geschriebene Silben werden betont: BI-ne, a-PROA-pe.",
+    "û steht für die dumpfen Laute â und î. ă steht für ein kurzes, dumpfes e wie am Ende von „bitte“.",
+    "v klingt wie deutsches w. z klingt wie weiches s in „Rose“. s ist immer scharf wie in „Kuss“.",
+    "st, sp und sc am Wortanfang sprichst du getrennt: s-TAI, s-PU-ne, s-KU-se – nicht wie „scht“.",
+    "eu, ești, este, el und ea beginnen mit einem j-Laut: jeu, jescht, JES-te, jel, ja.",
+    "ie am Wortanfang klingt wie „je“: ieșim = je-SCHIM. i am Wortende ist oft fast stumm: ochi = ok.",
+    "Die Betonung ist nicht fest. Höre sie dir bei jedem neuen Wort mit an und sprich sie nach."
+  ],
+
+  grammar: [
+    {
+      id: "satzbau",
+      icon: "🧱",
+      title: "Satzbau: Subjekt – Verb – Objekt",
+      intro: "Ein rumänischer Satz folgt meist derselben Ordnung wie im Deutschen: Wer – tut – was. Die Pronomen (ich, du, er …) lässt man im Alltag oft weg, weil die Verbform schon zeigt, wer gemeint ist.",
+      rules: [
+        "Grundordnung: Subjekt – Verb – Objekt. Das Subjekt steht oft nicht da, weil die Verb-Endung es verrät.",
+        "Fragen brauchen oft kein Fragewort. Du hebst am Satzende einfach die Stimme an.",
+        "Verneinung: „nu“ steht direkt vor dem Verb.",
+        "Doppelte Verneinung ist richtig: „nu“ steht zusätzlich bei „nimic“ (nichts) oder „nimeni“ (niemand).",
+        "Höflich wird es mit „te rog“ (zu Freunden) oder „vă rog“ (förmlich) am Satzanfang oder Satzende.",
+        "Pronomen zum Nachschlagen: eu = ich, tu = du, el = er, ea = sie, noi = wir, voi = ihr, ei/ele = sie (Plural)."
+      ],
+      examples: [
+        { ro: "Eu vorbesc românește.", de: "Ich spreche Rumänisch.", say: "jeu wor-BESK ro-mâ-NESCH-te.", tip: "eu = „jeu“; ș = sch." },
+        { ro: "Vorbești românește?", de: "Sprichst du Rumänisch?", say: "wor-BESCHTI ro-mâ-NESCH-te?", tip: "Die Stimme am Ende nach oben gehen lassen." },
+        { ro: "Nu vorbesc bine.", de: "Ich spreche nicht gut.", say: "nu wor-BESK BI-ne.", tip: "nu steht direkt vor dem Verb." },
+        { ro: "Nu spune nimănui.", de: "Sag es niemandem.", say: "nu SPU-ne ni-mă-NUI.", tip: "nu + nimănui: Die doppelte Verneinung ist hier völlig normal." },
+        { ro: "Ea nu bea cafea.", de: "Sie trinkt keinen Kaffee.", say: "ja nu BEA ca-FEA.", tip: "ea = „ja“; nu steht wieder direkt vor dem Verb." }
+      ]
+    },
+    {
+      id: "fi_avea",
+      icon: "🔑",
+      title: "a fi (sein) & a avea (haben)",
+      intro: "Diese zwei Verben brauchst du ständig: „a fi“ heißt sein, „a avea“ heißt haben. Die Formen sind unregelmäßig – lerne sie wie eine kleine Melodie.",
+      tables: [
+        { title: "a fi – sein", rows: [["eu sunt", "ich bin"], ["tu ești", "du bist"], ["el / ea este (e)", "er / sie ist"], ["noi suntem", "wir sind"], ["voi sunteți", "ihr seid"], ["ei / ele sunt", "sie sind"]] },
+        { title: "a avea – haben", rows: [["eu am", "ich habe"], ["tu ai", "du hast"], ["el / ea are", "er / sie hat"], ["noi avem", "wir haben"], ["voi aveți", "ihr habt"], ["ei / ele au", "sie haben"]] }
+      ],
+      rules: [
+        "Im Alltag wird „este“ (ist) oft zu „e“ verkürzt.",
+        "Die Pronomen (eu, tu, el …) stehen nur zur Betonung da. Die Verbform allein reicht.",
+        "„am“ heißt ich habe. Damit bildest du auch die Vergangenheit.",
+        "Für das Alter nimmt man „a avea“ (haben), nicht „a fi“ (sein).",
+        "Für „es gibt“ sagt man „este“ bei einer Sache und „sunt“ bei mehreren."
+      ],
+      examples: [
+        { ro: "Eu sunt acasă.", de: "Ich bin zu Hause.", say: "jeu ssunt a-KA-să.", tip: "ssunt klingt mit scharfem s; acasă = „a-KA-să“." },
+        { ro: "Tu ești drăguță.", de: "Du bist süß.", say: "tu jescht dră-GU-ză.", tip: "ești = „jescht“." },
+        { ro: "El este prietenul meu.", de: "Er ist mein Freund.", say: "jel JES-te pri-e-TE-nul meu.", tip: "el = „jel“; este = „JES-te“." },
+        { ro: "Noi suntem prieteni.", de: "Wir sind Freunde.", say: "noi SSUN-tem pri-e-TENI.", tip: "suntem = „SSUN-tem“." },
+        { ro: "Eu am o întrebare.", de: "Ich habe eine Frage.", say: "jeu am o ûn-tre-BA-re.", tip: "întrebare = „ûn-tre-BA-re“." },
+        { ro: "Tu ai dreptate.", de: "Du hast recht.", say: "tu ai drep-TA-te.", tip: "dreptate = „drep-TA-te“." },
+        { ro: "El are timp.", de: "Er hat Zeit.", say: "jel A-re timp.", tip: "are = „A-re“." },
+        { ro: "Am douăzeci de ani.", de: "Ich bin zwanzig Jahre alt.", say: "am do-uă-ZETSCH de anj.", tip: "Wörtlich: Ich habe zwanzig Jahre. douăzeci = „do-uă-ZETSCH“; ani klingt wie „anj“." }
+      ]
+    },
+    {
+      id: "place",
+      icon: "💛",
+      title: "îmi place / îmi place de …",
+      intro: "Mit „îmi place“ sagst du, was dir gefällt. Wörtlich heißt es ungefähr „mir gefällt“. Das Ding, das dir gefällt, ist im Rumänischen das Subjekt – deshalb ändert sich die Verbform mit der Person.",
+      rules: [
+        "„îmi place“ + Sache in der Einzahl: Das gefällt mir.",
+        "„îmi plac“ + Dinge in der Mehrzahl: Die gefallen mir.",
+        "„îmi place să“ + Verb: Ich mag es, etwas zu tun.",
+        "„îmi place de cineva“: Ich mag jemanden – oft mit Herzklopfen.",
+        "Andere Personen: îți place (du magst), îi place (er/sie mag), ne place (wir mögen), vă place (ihr mögt), le place (sie mögen).",
+        "Verneint: nu-mi place (ich mag nicht), nu-mi plac (ich mag mehrere Dinge nicht)."
+      ],
+      examples: [
+        { ro: "Îmi place cafeaua.", de: "Ich mag Kaffee.", say: "ûmi PLA-tsche ca-FEA-ua.", tip: "cafeaua = „ca-FEA-ua“." },
+        { ro: "Îmi plac florile.", de: "Ich mag Blumen.", say: "ûmi plak FLO-ri-le.", tip: "Bei mehreren Dingen: plac statt place." },
+        { ro: "Îmi place de tine.", de: "Ich mag dich (mit Herzklopfen).", say: "ûmi PLA-tsche de TI-ne.", tip: "Mit „de“ wird aus Mögen echtes Schwärmen." },
+        { ro: "Nu-mi place să aștept.", de: "Ich mag es nicht, zu warten.", say: "nu-mi PLA-tsche să asch-TEPT.", tip: "aștept = „asch-TEPT“; ș = sch." },
+        { ro: "Îți place muzica?", de: "Magst du Musik?", say: "ûzi PLA-tsche MU-zi-ka?", tip: "îți = „ûzi“ (ț wie z)." }
+      ]
+    },
+    {
+      id: "artikel",
+      icon: "🧺",
+      title: "Artikel & Mehrzahl",
+      intro: "Rumänisch hat drei Geschlechter: männlich, weiblich und sächlich. Für den Anfang reichen zwei Dinge: vorne steht „un“ (ein, männlich/sächlich) oder „o“ (eine, weiblich) – und der bestimmte Artikel hängt hinten am Wort.",
+      rules: [
+        "Unbestimmt: un prieten (ein Freund), o cafea (ein Kaffee), o floare (eine Blume).",
+        "Bestimmt männlich: prietenul (der Freund). Bestimmt weiblich: cafeaua (der Kaffee), floarea (die Blume).",
+        "Mehrzahl: prieten → prieteni (Freunde), floare → flori (Blumen). Der Artikel hängt hinten: prietenii (die Freunde), florile (die Blumen).",
+        "Merke: „un“ und „o“ stehen vorne. Der bestimmte Artikel (der, die, das) steht hinten am Wort.",
+        "Endet die Mehrzahl auf -i, klingt das i oft wie ein kurzes „i“ mit einem Hauch „j“."
+      ],
+      examples: [
+        { ro: "Un prieten bun.", de: "Ein guter Freund.", say: "un pri-e-TEN bun.", tip: "prieten = „pri-e-TEN“." },
+        { ro: "O cafea, te rog.", de: "Einen Kaffee, bitte.", say: "o ca-FEA, te rog.", tip: "cafea = „ca-FEA“." },
+        { ro: "Prietenul meu este aici.", de: "Mein Freund ist hier.", say: "pri-e-TE-nul meu JES-te a-ITSCH.", tip: "aici = „a-ITSCH“." },
+        { ro: "Floarea este frumoasă.", de: "Die Blume ist schön.", say: "FLOA-rea JES-te fru-MOA-să.", tip: "frumoasă = „fru-MOA-să“." },
+        { ro: "Prietenii sunt aici.", de: "Die Freunde sind hier.", say: "pri-e-TE-nii ssunt a-ITSCH.", tip: "prietenii = „pri-e-TE-nii“ (langes i am Ende)." },
+        { ro: "Florile sunt frumoase.", de: "Die Blumen sind schön.", say: "FLO-ri-le ssunt fru-MOA-se.", tip: "florile = „FLO-ri-le“." }
+      ]
+    },
+    {
+      id: "aussprache",
+      icon: "🗣️",
+      kind: "sounds",
+      title: "Aussprache: die wichtigsten Laute",
+      intro: "Diese Laute machen den Unterschied. Höre sie dir an, sprich die Beispiele nach und lies die Regeln darunter."
+    }
+  ]
+};
+
+/* IDs und Nachschlagewerke */
+DATA.lessons.forEach((lesson) => {
+  lesson.entries.forEach((entry, index) => {
+    entry.id = lesson.id + "-" + (index + 1);
+    entry.lessonId = lesson.id;
+  });
+});
+const ALL_ENTRIES = DATA.lessons.flatMap((lesson) => lesson.entries);
+const ENTRY_BY_ID = {};
+ALL_ENTRIES.forEach((entry) => { ENTRY_BY_ID[entry.id] = entry; });
+const LESSON_BY_ID = {};
+DATA.lessons.forEach((lesson) => { LESSON_BY_ID[lesson.id] = lesson; });
+/* ============================================================
+   SPEICHER: versioniert, robust, localStorage
+   ============================================================ */
+const Store = (() => {
+  const KEY = "romana-pentru-ron";
+  const VERSION = 1;
+  const LESSON_IDS = new Set(DATA.lessons.map((l) => l.id));
+  const VALID_IDS = new Set(ALL_ENTRIES.map((e) => e.id));
+  let storageOk = true;
+  let recovered = false;
+  let state = defaultState();
+
+  function defaultState() {
+    return {
+      version: VERSION,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      lastActiveDate: null,
+      cards: {},
+      lessons: {},
+      quiz: { correct: 0, total: 0 },
+      builder: { solved: 0, attempts: 0 },
+      challenge: { best: 0, plays: 0, bestSeries: 0 },
+      settings: { voiceURI: "", normalRate: 0.95, slowRate: 0.75, sound: true }
+    };
+  }
+  function defaultLesson() {
+    return { rounds: 0, quizPlays: 0, quizBest: 0, builderPlays: 0, builderSolved: 0, completedAt: null };
+  }
+  function num(value, fallback, min, max) {
+    const n = typeof value === "number" && Number.isFinite(value) ? value : fallback;
+    const c = Math.min(max, Math.max(min, n));
+    return c;
+  }
+  function int(value, fallback, min, max) {
+    return Math.round(num(value, fallback, min, max));
+  }
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function dayNumber(str) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || ""));
+    if (!m) return null;
+    return Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000);
+  }
+
+  function sanitize(raw) {
+    const clean = defaultState();
+    clean.xp = int(raw.xp, 0, 0, 100000000);
+    clean.streak = int(raw.streak, 0, 0, 100000);
+    clean.bestStreak = int(raw.bestStreak, 0, 0, 100000);
+    if (typeof raw.lastActiveDate === "string" && dayNumber(raw.lastActiveDate) !== null) clean.lastActiveDate = raw.lastActiveDate;
+    if (clean.lastActiveDate === null) clean.streak = 0;
+    if (clean.lastActiveDate !== null && clean.streak === 0) clean.streak = 1;
+    clean.bestStreak = Math.max(clean.bestStreak, clean.streak);
+
+    if (raw.cards && typeof raw.cards === "object" && !Array.isArray(raw.cards)) {
+      Object.keys(raw.cards).forEach((id) => {
+        if (!VALID_IDS.has(id)) return;
+        const c = raw.cards[id];
+        if (!c || typeof c !== "object" || Array.isArray(c)) return;
+        const bestStars = int(c.bestStars, 0, 0, 5);
+        const lastStars = int(c.lastStars, 0, 0, 5);
+        const reps = int(c.reps, 0, 0, 1000000);
+        clean.cards[id] = {
+          seen: c.seen === true || reps > 0,
+          reps,
+          bestStars: Math.max(bestStars, lastStars),
+          lastStars
+        };
+      });
+    }
+    if (raw.lessons && typeof raw.lessons === "object" && !Array.isArray(raw.lessons)) {
+      Object.keys(raw.lessons).forEach((id) => {
+        if (!LESSON_IDS.has(id)) return;
+        const l = raw.lessons[id];
+        if (!l || typeof l !== "object" || Array.isArray(l)) return;
+        clean.lessons[id] = {
+          rounds: int(l.rounds, 0, 0, 1000000),
+          quizPlays: int(l.quizPlays, 0, 0, 1000000),
+          quizBest: int(l.quizBest, 0, 0, 100),
+          builderPlays: int(l.builderPlays, 0, 0, 1000000),
+          builderSolved: int(l.builderSolved, 0, 0, 1000000),
+          completedAt: typeof l.completedAt === "number" && Number.isFinite(l.completedAt) ? l.completedAt : null
+        };
+      });
+    }
+    if (raw.quiz && typeof raw.quiz === "object" && !Array.isArray(raw.quiz)) {
+      clean.quiz.total = int(raw.quiz.total, 0, 0, 100000000);
+      clean.quiz.correct = int(raw.quiz.correct, 0, 0, clean.quiz.total);
+    }
+    if (raw.builder && typeof raw.builder === "object" && !Array.isArray(raw.builder)) {
+      clean.builder.attempts = int(raw.builder.attempts, 0, 0, 100000000);
+      clean.builder.solved = int(raw.builder.solved, 0, 0, clean.builder.attempts);
+    }
+    if (raw.challenge && typeof raw.challenge === "object" && !Array.isArray(raw.challenge)) {
+      clean.challenge.best = int(raw.challenge.best, 0, 0, 100000000);
+      clean.challenge.plays = int(raw.challenge.plays, 0, 0, 100000000);
+      clean.challenge.bestSeries = int(raw.challenge.bestSeries, 0, 0, 100000);
+    }
+    if (raw.settings && typeof raw.settings === "object" && !Array.isArray(raw.settings)) {
+      clean.settings.voiceURI = typeof raw.settings.voiceURI === "string" ? raw.settings.voiceURI.slice(0, 300) : "";
+      clean.settings.normalRate = num(raw.settings.normalRate, 0.95, 0.7, 1.2);
+      clean.settings.slowRate = num(raw.settings.slowRate, 0.75, 0.55, 0.9);
+      clean.settings.sound = typeof raw.settings.sound === "boolean" ? raw.settings.sound : true;
+    }
+    return clean;
+  }
+
+  function load() {
+    let rawText = null;
+    try {
+      rawText = window.localStorage.getItem(KEY);
+    } catch (err) {
+      storageOk = false;
+      state = defaultState();
+      return;
+    }
+    if (rawText === null || rawText === "") {
+      state = defaultState();
+      return;
+    }
+    let parsed = null;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch (err) {
+      parsed = null;
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || parsed.version !== VERSION) {
+      recovered = true;
+      state = defaultState();
+      try { window.localStorage.removeItem(KEY); } catch (err) { /* ignore */ }
+      save();
+      return;
+    }
+    state = sanitize(parsed);
+  }
+
+  function save() {
+    if (!storageOk) return false;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(state));
+      return true;
+    } catch (err) {
+      storageOk = false;
+      return false;
+    }
+  }
+
+  function touchDay() {
+    const today = todayStr();
+    if (state.lastActiveDate === today) return false;
+    const prev = dayNumber(state.lastActiveDate);
+    const now = dayNumber(today);
+    if (prev !== null && now !== null && now - prev === 1) state.streak = Math.max(1, state.streak) + 1;
+    else state.streak = 1;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+    state.lastActiveDate = today;
+    save();
+    return true;
+  }
+
+  function init() {
+    load();
+  }
+  function addXp(amount) {
+    const n = Math.max(0, Math.round(Number(amount) || 0));
+    if (n > 0) {
+      state.xp += n;
+      touchDay();
+      save();
+    }
+    return n;
+  }
+  function ensureCard(id) {
+    if (!VALID_IDS.has(id)) return null;
+    if (!state.cards[id]) state.cards[id] = { seen: false, reps: 0, bestStars: 0, lastStars: 0 };
+    return state.cards[id];
+  }
+  function markSeen(id) {
+    const card = ensureCard(id);
+    if (!card) return;
+    if (!card.seen) {
+      card.seen = true;
+      save();
+    }
+  }
+  function recordCardAttempt(id, stars) {
+    const card = ensureCard(id);
+    if (!card) return null;
+    const s = Math.round(Math.min(5, Math.max(0, Number(stars) || 0)));
+    card.seen = true;
+    card.reps += 1;
+    card.lastStars = s;
+    card.bestStars = Math.max(card.bestStars, s);
+    touchDay();
+    save();
+    return card;
+  }
+  function recordQuizAnswer(correct) {
+    state.quiz.total += 1;
+    if (correct) state.quiz.correct += 1;
+    touchDay();
+    save();
+  }
+  function ensureLesson(id) {
+    if (!LESSON_IDS.has(id)) return null;
+    if (!state.lessons[id]) state.lessons[id] = defaultLesson();
+    return state.lessons[id];
+  }
+  function recordLessonQuiz(lessonId, correct, total) {
+    const l = ensureLesson(lessonId);
+    if (!l) return;
+    l.quizPlays += 1;
+    l.quizBest = Math.max(l.quizBest, Math.round(correct));
+    l.rounds += 1;
+    save();
+  }
+  function recordBuilderAttempt(solved) {
+    state.builder.attempts += 1;
+    if (solved) state.builder.solved += 1;
+    touchDay();
+    save();
+  }
+  function recordLessonBuilder(lessonId, solvedCount) {
+    const l = ensureLesson(lessonId);
+    if (!l) return;
+    l.builderPlays += 1;
+    l.builderSolved += Math.max(0, Math.round(solvedCount));
+    l.rounds += 1;
+    save();
+  }
+  function recordLessonRound(lessonId) {
+    const l = ensureLesson(lessonId);
+    if (!l) return;
+    l.rounds += 1;
+    if (!l.completedAt) l.completedAt = Date.now();
+    save();
+  }
+  function recordChallenge(score, bestSeries) {
+    const s = Math.max(0, Math.round(Number(score) || 0));
+    const prevBest = state.challenge.best;
+    const newRecord = s > prevBest;
+    state.challenge.plays += 1;
+    state.challenge.best = Math.max(prevBest, s);
+    state.challenge.bestSeries = Math.max(state.challenge.bestSeries, Math.round(Number(bestSeries) || 0));
+    touchDay();
+    save();
+    return { newRecord, prevBest, best: state.challenge.best };
+  }
+  function setSetting(key, value) {
+    if (!(key in state.settings)) return;
+    if (key === "normalRate") value = Math.round(Math.min(1.2, Math.max(0.7, Number(value) || 0.95)) * 100) / 100;
+    else if (key === "slowRate") value = Math.round(Math.min(0.9, Math.max(0.55, Number(value) || 0.75)) * 100) / 100;
+    else if (key === "sound") value = !!value;
+    else if (key === "voiceURI") value = String(value || "").slice(0, 300);
+    else return;
+    state.settings[key] = value;
+    save();
+  }
+  function resetProgress() {
+    const keepSettings = state.settings;
+    state = defaultState();
+    state.settings = keepSettings;
+    save();
+  }
+  function getCard(id) {
+    const c = state.cards[id];
+    return c ? c : { seen: false, reps: 0, bestStars: 0, lastStars: 0 };
+  }
+  function getLessonProgress(lessonId) {
+    return state.lessons[lessonId] ? state.lessons[lessonId] : defaultLesson();
+  }
+  function getLessonStats(lesson) {
+    const total = lesson.entries.length;
+    let seen = 0;
+    let secure = 0;
+    lesson.entries.forEach((entry) => {
+      const c = state.cards[entry.id];
+      if (c && c.seen) seen += 1;
+      if (c && c.bestStars >= 3) secure += 1;
+    });
+    return { seen, secure, total, pctSeen: total ? Math.round((seen / total) * 100) : 0 };
+  }
+  function getGlobalStats() {
+    const total = ALL_ENTRIES.length;
+    let seen = 0;
+    let secure = 0;
+    ALL_ENTRIES.forEach((entry) => {
+      const c = state.cards[entry.id];
+      if (c && c.seen) seen += 1;
+      if (c && c.bestStars >= 3) secure += 1;
+    });
+    return { seen, secure, total };
+  }
+  function currentStage() {
+    const gs = getGlobalStats();
+    let current = DATA.stages[0];
+    for (let i = 0; i < DATA.stages.length; i += 1) {
+      const s = DATA.stages[i];
+      if (state.xp >= s.xp && gs.secure >= s.secure) current = s;
+      else break;
+    }
+    return current;
+  }
+  function nextStage() {
+    const cur = currentStage();
+    const idx = DATA.stages.findIndex((s) => s.n === cur.n);
+    return DATA.stages[idx + 1] || null;
+  }
+
+  return {
+    KEY, VERSION,
+    init, save, addXp, markSeen, recordCardAttempt, recordQuizAnswer, recordLessonQuiz,
+    recordBuilderAttempt, recordLessonBuilder, recordLessonRound, recordChallenge,
+    setSetting, resetProgress, getCard, getLessonProgress, getLessonStats,
+    getGlobalStats, currentStage, nextStage, todayStr,
+    get state() { return state; },
+    get storageOk() { return storageOk; },
+    get recovered() { return recovered; }
+  };
+})();
+
+/* ============================================================
+   SPRACHAUSGABE: speechSynthesis, Stimmenwahl, Fallback
+   ============================================================ */
+const Speech = (() => {
+  const FALLBACK_LANGS = ["it-IT", "it", "es-ES", "es", "pt-BR", "pt", "ca-ES", "ca", "fr-FR", "fr"];
+  let voices = [];
+  let lastSig = "";
+  let retryDone = false;
+  const listeners = [];
+
+  function supported() {
+    return typeof window !== "undefined" && !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === "function";
+  }
+  function normLang(lang) {
+    return String(lang || "").replace(/_/g, "-").toLowerCase();
+  }
+  function isRo(v) {
+    return !!v && normLang(v.lang).startsWith("ro");
+  }
+  function keyOf(v) {
+    return v && (v.voiceURI || v.name) ? String(v.voiceURI || v.name) : "";
+  }
+  function notify() {
+    listeners.slice().forEach((fn) => { try { fn(); } catch (err) { /* ignore */ } });
+  }
+  function refreshVoices() {
+    if (!supported()) {
+      voices = [];
+      return;
+    }
+    let list = [];
+    try { list = window.speechSynthesis.getVoices() || []; } catch (err) { list = []; }
+    voices = Array.prototype.slice.call(list).filter((v) => v && typeof v === "object");
+    const sig = voices.map((v, i) => (keyOf(v) || ("voice-" + i)) + "|" + (v.lang || "") + "|" + (v.name || "")).join("~");
+    if (sig !== lastSig) {
+      lastSig = sig;
+      notify();
+    }
+  }
+  function init() {
+    if (!supported()) return;
+    refreshVoices();
+    try { window.speechSynthesis.addEventListener("voiceschanged", refreshVoices); } catch (err) { /* ignore */ }
+    /* Manche Browser füllen die Stimmenliste erst kurz nach dem Laden. */
+    if (!retryDone) {
+      retryDone = true;
+      window.setTimeout(refreshVoices, 450);
+    }
+  }
+  function onChange(fn) {
+    if (typeof fn === "function") listeners.push(fn);
+  }
+  function getAll() {
+    return voices.map((v, i) => ({
+      key: keyOf(v) || ("voice-" + i),
+      name: v.name || "Unbenannte Stimme",
+      lang: v.lang || "",
+      isRo: isRo(v),
+      local: v.localService === true
+    }));
+  }
+  function computeSelection() {
+    const s = { supported: supported(), voice: null, lang: "ro-RO", name: "", isRomanian: false, mode: "none", explicit: false, manualMissing: false, note: "", warning: "" };
+    if (!s.supported) {
+      s.note = "Sprachausgabe wird von diesem Browser nicht unterstützt. Du kannst trotzdem lesen, üben und dich selbst bewerten.";
+      s.warning = "Sprachausgabe nicht verfügbar – die Hör-Knöpfe sind deshalb aus.";
+      return s;
+    }
+    if (!voices.length) {
+      s.mode = "system";
+      s.name = "Systemstimme";
+      s.lang = "ro-RO";
+      s.note = "Keine Stimmen gefunden. Die Systemstimme versucht es mit Rumänisch (ro-RO).";
+      s.warning = "Keine Stimme gefunden – die Systemstimme versucht Rumänisch.";
+      return s;
+    }
+    const wanted = Store.state.settings.voiceURI || "";
+    let chosen = null;
+    let explicit = false;
+    if (wanted) {
+      const idx = voices.findIndex((v, i) => (keyOf(v) || ("voice-" + i)) === wanted);
+      if (idx >= 0) { chosen = voices[idx]; explicit = true; }
+    }
+    if (!chosen) {
+      const roVoices = voices.filter(isRo);
+      if (roVoices.length) {
+        chosen = roVoices.find((v) => normLang(v.lang) === "ro-ro") || roVoices.find((v) => normLang(v.lang) === "ro") || roVoices[0];
+      }
+    }
+    if (!chosen) {
+      for (let i = 0; i < FALLBACK_LANGS.length && !chosen; i += 1) {
+        const code = FALLBACK_LANGS[i];
+        chosen = voices.find((v) => normLang(v.lang) === code || normLang(v.lang).startsWith(code + "-")) || null;
+      }
+    }
+    if (!chosen) chosen = voices[0];
+
+    s.voice = chosen;
+    s.lang = chosen.lang || "ro-RO";
+    s.name = chosen.name || "Unbenannte Stimme";
+    s.isRomanian = isRo(chosen);
+    s.explicit = explicit && !!wanted;
+    s.manualMissing = !!wanted && !explicit;
+    const missingNote = s.manualMissing ? " Die gespeicherte Stimme wurde nicht gefunden – automatische Auswahl aktiv." : "";
+
+    if (s.explicit) {
+      if (s.isRomanian) {
+        s.mode = "manual-ro";
+        s.note = "Gewählte Stimme: " + s.name + " (" + s.lang + ").";
+        s.warning = "";
+      } else {
+        s.mode = "manual-other";
+        s.note = "Gewählte Stimme: " + s.name + " (" + s.lang + ") – keine rumänische Stimme. Die Aussprache weicht ab.";
+        s.warning = s.note;
+      }
+    } else if (s.isRomanian) {
+      s.mode = "ro";
+      s.note = "Rumänische Stimme: " + s.name + " (" + s.lang + ")." + missingNote;
+      s.warning = "";
+    } else {
+      const similar = FALLBACK_LANGS.some((code) => normLang(s.lang) === code || normLang(s.lang).startsWith(code + "-"));
+      s.mode = "fallback";
+      s.note = "Keine rumänische Stimme gefunden. Ersatz: " + s.name + " (" + (s.lang || "ohne Sprachangabe") + ")" + (similar ? "" : " – auch diese Stimme ist nur ein Notnagel") + ". Die Aussprache weicht ab." + missingNote;
+      s.warning = "Keine rumänische Stimme gefunden. Ersatz: " + s.name + " (" + (s.lang || "?") + ") – die Aussprache weicht ab." + missingNote;
+    }
+    return s;
+  }
+  function getSelection() {
+    return computeSelection();
+  }
+  function getWarning() {
+    return computeSelection().warning || "";
+  }
+  function speak(text, slow) {
+    if (!supported()) return false;
+    const sel = computeSelection();
+    const synth = window.speechSynthesis;
+    try { if (typeof synth.cancel === "function") synth.cancel(); } catch (err) { /* ignore */ }
+    try {
+      const utter = new window.SpeechSynthesisUtterance(String(text || ""));
+      utter.lang = sel.isRomanian ? "ro-RO" : (sel.lang || "ro-RO");
+      if (sel.voice) utter.voice = sel.voice;
+      const rate = slow ? Store.state.settings.slowRate : Store.state.settings.normalRate;
+      utter.rate = Number(rate) || (slow ? 0.75 : 0.95);
+      utter.pitch = 1;
+      utter.volume = 1;
+      utter.onerror = function (ev) {
+        const code = ev && ev.error ? String(ev.error) : "";
+        if (code && code !== "canceled" && code !== "interrupted") {
+          if (typeof toast === "function") toast("Die Sprachausgabe hat nicht geklappt. Tippe noch einmal auf Anhören.");
+        }
+      };
+      if (typeof synth.speak !== "function") return false;
+      synth.speak(utter);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+  return { supported, init, refreshVoices, onChange, getAll, getSelection, getWarning, speak };
+})();
+
+/* ============================================================
+   SPRACHERKENNUNG: SpeechRecognition, Fehler, Fallback
+   ============================================================ */
+const Rec = (() => {
+  let token = 0;
+  let active = null;
+
+  function getSR() {
+    if (typeof window === "undefined") return null;
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }
+  function isSupported() {
+    return typeof getSR() === "function";
+  }
+  function abort() {
+    token += 1;
+    const a = active;
+    active = null;
+    if (!a) return;
+    try {
+      if (typeof a.rec.abort === "function") a.rec.abort();
+      else if (typeof a.rec.stop === "function") a.rec.stop();
+    } catch (err) { /* ignore */ }
+  }
+  function stop() {
+    if (!active) return;
+    try {
+      if (typeof active.rec.stop === "function") active.rec.stop();
+      else if (typeof active.rec.abort === "function") active.rec.abort();
+    } catch (err) { /* ignore */ }
+  }
+  function mapStartError(err) {
+    const name = err && err.name ? String(err.name) : "";
+    const msg = err && err.message ? String(err.message) : "";
+    if (name === "NotAllowedError" || /not[- ]allowed|permission|denied/i.test(msg + " " + name)) return "not-allowed";
+    if (/network/i.test(msg + " " + name)) return "network";
+    return "start-failed";
+  }
+  function start(handlers) {
+    abort();
+    const Ctor = getSR();
+    if (!Ctor) {
+      if (handlers && handlers.onError) handlers.onError("unsupported");
+      return 0;
+    }
+    let rec = null;
+    try { rec = new Ctor(); } catch (err) {
+      if (handlers && handlers.onError) handlers.onError("start-failed");
+      return 0;
+    }
+    try {
+      rec.lang = "ro-RO";
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 5;
+    } catch (err) { /* ignore */ }
+    const myToken = ++token;
+    const session = { token: myToken, rec, ended: false, error: null };
+    active = session;
+    let lastFinalAlts = [];
+    let lastInterim = "";
+
+    rec.onstart = function () { /* Der Status wird bereits vor dem Start angezeigt. */ };
+    rec.onresult = function (event) {
+      if (myToken !== token) return;
+      let alts = [];
+      let interimParts = [];
+      try {
+        const results = event && event.results ? event.results : null;
+        if (results) {
+          const startIdx = typeof event.resultIndex === "number" ? event.resultIndex : 0;
+          for (let i = startIdx; i < results.length; i += 1) {
+            const res = results[i];
+            if (!res) continue;
+            if (res.isFinal) {
+              const cur = [];
+              for (let j = 0; j < res.length; j += 1) {
+                const alt = res[j];
+                const txt = alt && typeof alt.transcript === "string" ? alt.transcript.trim() : "";
+                if (txt) cur.push(txt);
+              }
+              if (cur.length) alts = cur;
+            } else {
+              const alt = res[0];
+              const txt = alt && typeof alt.transcript === "string" ? alt.transcript.trim() : "";
+              if (txt) interimParts.push(txt);
+            }
+          }
+        }
+      } catch (err) { /* ignore */ }
+      if (alts.length) lastFinalAlts = alts;
+      if (interimParts.length) lastInterim = interimParts.join(" ");
+      const live = lastFinalAlts[0] || lastInterim;
+      if (live && handlers && handlers.onInterim) handlers.onInterim(live);
+    };
+    rec.onerror = function (event) {
+      if (myToken !== token) return;
+      session.error = event && typeof event.error === "string" ? event.error : "unknown";
+    };
+    rec.onend = function () {
+      if (myToken !== token || session.ended) return;
+      session.ended = true;
+      if (active === session) active = null;
+      if (session.error) {
+        if (handlers && handlers.onError) handlers.onError(session.error);
+        return;
+      }
+      const candidates = lastFinalAlts.length ? lastFinalAlts.slice() : (lastInterim ? [lastInterim] : []);
+      const clean = candidates.map((t) => String(t || "").trim()).filter(Boolean);
+      if (clean.length) {
+        if (handlers && handlers.onFinal) handlers.onFinal(clean);
+      } else if (handlers && handlers.onError) {
+        handlers.onError("no-result");
+      }
+    };
+    try {
+      rec.start();
+    } catch (err) {
+      if (myToken === token) {
+        session.ended = true;
+        if (active === session) active = null;
+        if (handlers && handlers.onError) handlers.onError(mapStartError(err));
+      }
+      return 0;
+    }
+    return myToken;
+  }
+  return { isSupported, start, stop, abort };
+})();
+
+/* ============================================================
+   AUSWERTUNG: Normalisierung, Wortvergleich, Trefferquote
+   ============================================================ */
+function normalizePhrase(text) {
+  return String(text || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+function displayTokens(text) {
+  const src = String(text || "").replace(/[\u2013\u2014\u2212-]/g, " ");
+  let cleaned = src;
+  try { cleaned = src.replace(/[^\p{L}\p{N}\s]/gu, " "); } catch (err) { cleaned = src.replace(/[^A-Za-z0-9\s]/g, " "); }
+  return cleaned.trim().split(/\s+/).filter(Boolean);
+}
+function cleanToken(tok) {
+  return String(tok || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+}
+function levenshtein(a, b) {
+  const s = String(a || "");
+  const t = String(b || "");
+  const n = s.length;
+  const m = t.length;
+  if (!n) return m;
+  if (!m) return n;
+  const prev = new Array(m + 1);
+  const cur = new Array(m + 1);
+  for (let j = 0; j <= m; j += 1) prev[j] = j;
+  for (let i = 1; i <= n; i += 1) {
+    cur[0] = i;
+    for (let j = 1; j <= m; j += 1) {
+      const cost = s.charAt(i - 1) === t.charAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    for (let j = 0; j <= m; j += 1) prev[j] = cur[j];
+  }
+  return prev[m];
+}
+function tokenSimilarity(a, b) {
+  if (a === b) return 1;
+  const max = Math.max(a.length, b.length);
+  if (!max) return 0;
+  return 1 - levenshtein(a, b) / max;
+}
+function feedbackForScore(score) {
+  if (score >= 90) return "Super getroffen!";
+  if (score >= 70) return "Fast perfekt – probier die Betonung noch einmal.";
+  if (score >= 45) return "Schon gut! Hör noch mal genau hin und sprich nach.";
+  if (score >= 20) return "Noch mal langsam hören und nachsprechen.";
+  return "Das war noch nicht ganz – hör es dir noch einmal an und versuch es noch mal.";
+}
+function starsForScore(score) {
+  if (score >= 90) return 5;
+  if (score >= 70) return 4;
+  if (score >= 45) return 3;
+  if (score >= 20) return 2;
+  return 1;
+}
+function evaluateSpeech(target, heard) {
+  const tNorm = normalizePhrase(target);
+  const hNorm = normalizePhrase(heard);
+  const t = tNorm ? tNorm.split(" ") : [];
+  const h = hNorm ? hNorm.split(" ") : [];
+  let tDisp = displayTokens(target).map(cleanToken);
+  if (tDisp.length !== t.length) tDisp = t.slice();
+  const n = t.length;
+  const m = h.length;
+
+  const dp = [];
+  for (let i = 0; i <= n; i += 1) {
+    dp.push(new Array(m + 1).fill(0));
+  }
+  for (let i = 1; i <= n; i += 1) {
+    for (let j = 1; j <= m; j += 1) {
+      dp[i][j] = t[i - 1] === h[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+    }
+  }
+  const hitT = new Set();
+  const usedH = new Set();
+  let i = n;
+  let j = m;
+  while (i > 0 && j > 0) {
+    if (t[i - 1] === h[j - 1]) {
+      hitT.add(i - 1);
+      usedH.add(j - 1);
+      i -= 1;
+      j -= 1;
+    } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+      i -= 1;
+    } else {
+      j -= 1;
+    }
+  }
+
+  let hits = 0;
+  let near = 0;
+  const words = t.map((tok, idx) => {
+    const text = tDisp[idx] || tok;
+    if (hitT.has(idx)) {
+      hits += 1;
+      return { text, status: "hit" };
+    }
+    let bestJ = -1;
+    let bestSim = 0;
+    if (tok.length >= 3) {
+      for (let k = 0; k < m; k += 1) {
+        if (usedH.has(k)) continue;
+        if (h[k].length < 3) continue;
+        const sim = tokenSimilarity(tok, h[k]);
+        if (sim > bestSim) { bestSim = sim; bestJ = k; }
+      }
+    }
+    if (bestJ >= 0 && bestSim >= 0.72) {
+      usedH.add(bestJ);
+      near += 1;
+      return { text, status: "near" };
+    }
+    return { text, status: "miss" };
+  });
+
+  const raw = n ? (hits + 0.5 * near) / n : 0;
+  const score = Math.round(raw * 100);
+  const stars = starsForScore(score);
+  return { score, stars, feedback: feedbackForScore(score), words, hits, near, misses: n - hits - near };
+}
+
+/* ============================================================
+   SOUND & VIBRATION (ohne externe Dateien)
+   ============================================================ */
+const Sound = (() => {
+  let ctx = null;
+  let failed = false;
+  function enabled() {
+    return !!(Store.state && Store.state.settings && Store.state.settings.sound);
+  }
+  function getCtx() {
+    if (failed) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { failed = true; return null; }
+    try {
+      if (!ctx) ctx = new AC();
+      return ctx;
+    } catch (err) {
+      failed = true;
+      return null;
+    }
+  }
+  function resume(c) {
+    if (c && c.state === "suspended" && typeof c.resume === "function") {
+      try {
+        const p = c.resume();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } catch (err) { /* ignore */ }
+    }
+  }
+  function unlock() {
+    if (!enabled()) return;
+    const c = getCtx();
+    if (c) resume(c);
+  }
+  function playNotes(notes) {
+    if (!enabled()) return;
+    const c = getCtx();
+    if (!c) return;
+    resume(c);
+    try {
+      const t0 = c.currentTime;
+      notes.forEach((n) => {
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = n[3] || "sine";
+        osc.frequency.setValueAtTime(n[0], t0 + n[1]);
+        const peak = n[4] || 0.045;
+        gain.gain.setValueAtTime(0.0001, t0 + n[1]);
+        gain.gain.exponentialRampToValueAtTime(peak, t0 + n[1] + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + n[2]);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t0 + n[1]);
+        osc.stop(t0 + n[1] + n[2] + 0.03);
+      });
+    } catch (err) { /* ignore */ }
+  }
+  function vibrate(pattern) {
+    if (!enabled()) return;
+    try {
+      if (navigator && typeof navigator.vibrate === "function") navigator.vibrate(pattern);
+    } catch (err) { /* ignore */ }
+  }
+  function great() {
+    playNotes([[523.25, 0, 0.1], [659.25, 0.08, 0.1], [783.99, 0.16, 0.1], [1046.5, 0.24, 0.22]]);
+    vibrate([18, 30, 28]);
+  }
+  function soft() {
+    playNotes([[440, 0, 0.1], [554.37, 0.08, 0.16]]);
+    vibrate(16);
+  }
+  function error() {
+    playNotes([[220, 0, 0.14, "triangle", 0.035], [174.61, 0.1, 0.18, "triangle", 0.035]]);
+    vibrate(38);
+  }
+  function forTone(tone) {
+    if (tone === "great") great();
+    else if (tone === "ok") soft();
+    else error();
+  }
+  return { unlock, great, soft, error, forTone };
+})();
+/* ============================================================
+   APP-ZUSTAND, KONSTANTEN, KLEINE HELFER
+   ============================================================ */
+const TABS = [
+  { id: "lernen", label: "Lernen", icon: "📚" },
+  { id: "challenge", label: "Challenge", icon: "🎤" },
+  { id: "grammatik", label: "Grammatik", icon: "🧩" },
+  { id: "fortschritt", label: "Fortschritt", icon: "📈" },
+  { id: "einstellungen", label: "Einstellungen", icon: "⚙️" }
+];
+const XP_BY_STARS = [0, 3, 6, 9, 12, 15];
+const XP_SELF = { good: 12, ok: 6, again: 0 };
+const XP_QUIZ_CORRECT = 8;
+const XP_BUILDER_FIRST = 8;
+const XP_BUILDER_LATER = 4;
+const QUIZ_LENGTH = 10;
+const BUILDER_ROUNDS = 6;
+const CHALLENGE_SECONDS = 60;
+const CHALLENGE_PICKS = 5;
+const CHALLENGE_POINTS = { 5: 10, 4: 8, 3: 6, 2: 3, 1: 0 };
+const CHALLENGE_BONUS_MAX = 3;
+
+const SELF_LEVELS = {
+  good: { stars: 4, xp: XP_SELF.good, label: "Konnte ich gut sprechen", tone: "great", feedback: "Stark! Du hast dir das zugetraut. Weiter so!" },
+  ok: { stars: 3, xp: XP_SELF.ok, label: "Ging so", tone: "ok", feedback: "Guter Anfang! Hör den Satz noch einmal und sprich ihn nach." },
+  again: { stars: 0, xp: XP_SELF.again, label: "Nochmal üben", tone: "low", feedback: "Kein Problem – hör langsam noch einmal hin und versuch es dann noch mal." }
+};
+
+const MIC_ERRORS = {
+  unsupported: "Dein Browser unterstützt keine Spracherkennung. Kein Problem: Bewerte dich selbst ehrlich – die App bleibt voll nutzbar.",
+  "not-allowed": "Das Mikrofon ist nicht freigegeben. Erlaube den Zugriff in den Browser-Einstellungen – oder bewerte dich selbst.",
+  "service-not-allowed": "Der Browser erlaubt die Spracherkennung gerade nicht (oft bei file:// oder ohne HTTPS). Bewerte dich selbst – das zählt genauso.",
+  "no-speech": "Ich habe nichts gehört. Vielleicht war das Mikrofon zu leise – bewerte dich selbst oder versuch es noch einmal.",
+  "audio-capture": "Kein Mikrofon gefunden. Du kannst dich trotzdem selbst bewerten – oder es mit einem angeschlossenen Mikrofon noch einmal versuchen.",
+  network: "Die Spracherkennung braucht meist eine Internetverbindung. Offline klappt die Selbst-Bewertung – versuch es später noch einmal mit Mikrofon.",
+  "language-not-supported": "Rumänisch wird von der Spracherkennung hier nicht unterstützt. Bewerte dich selbst – das zählt genauso.",
+  aborted: "Die Aufnahme wurde abgebrochen. Bewerte dich selbst oder versuch es noch einmal.",
+  "no-result": "Ich habe keinen Text erkannt. Sprich etwas lauter und deutlicher – oder bewerte dich selbst.",
+  "start-failed": "Das Mikrofon ließ sich nicht starten. Bewerte dich selbst – oder versuch es noch einmal.",
+  unknown: "Die Spracherkennung hatte ein Problem. Bewerte dich selbst – oder versuch es noch einmal."
+};
+
+const app = {
+  route: { tab: "lernen", view: "tab", lessonId: null },
+  flash: null,
+  quiz: null,
+  builder: null,
+  challenge: null,
+  guideOpen: false,
+  grammarOpen: new Set(["satzbau"])
+};
+let modalState = { open: false, lastFocus: null };
+let toastTimer = null;
+
+function esc(value) {
+  return String(value === null || value === undefined ? "" : value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function shuffle(list) {
+  const arr = list.slice();
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+function clampNumber(value, min, max, fallback) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+function getLesson(id) {
+  return LESSON_BY_ID[id] || null;
+}
+function formatRate(rate) {
+  return Number(rate).toFixed(2).replace(".", ",") + "×";
+}
+function micErrorText(code) {
+  return MIC_ERRORS[code] || MIC_ERRORS.unknown;
+}
+function starsFromPercent(pct) {
+  if (pct >= 90) return 5;
+  if (pct >= 70) return 4;
+  if (pct >= 50) return 3;
+  if (pct >= 30) return 2;
+  return 1;
+}
+function challengeStars(score) {
+  if (score >= 45) return 5;
+  if (score >= 33) return 4;
+  if (score >= 22) return 3;
+  if (score >= 10) return 2;
+  return 1;
+}
+function isFallbackLang(lang) {
+  return /^(it|es|pt|ca|fr)(-|$)/i.test(String(lang || ""));
+}
+function toast(message) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = String(message || "");
+  el.classList.add("is-visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => el.classList.remove("is-visible"), 3200);
+}
+
+/* ============================================================
+   WIEDERVERWENDBARE UI-BAUSTEINE
+   ============================================================ */
+function starsHtml(count, opts) {
+  const options = opts || {};
+  const n = Math.max(0, Math.min(5, Math.round(Number(count) || 0)));
+  const classes = ["stars"];
+  if (options.animate) classes.push("stars--pop");
+  if (options.size === "lg") classes.push("stars--lg");
+  let html = `<span class="${classes.join(" ")}" role="img" aria-label="${n} von 5 Sternen">`;
+  let onIndex = 0;
+  for (let i = 1; i <= 5; i += 1) {
+    const on = i <= n;
+    const style = on ? ` style="--i:${onIndex}"` : "";
+    if (on) onIndex += 1;
+    html += `<span class="star${on ? " is-on" : ""}"${style} aria-hidden="true">★</span>`;
+  }
+  return html + "</span>";
+}
+
+function voiceNoteHtml() {
+  return `<div class="notice notice--warn voice-note" data-voice-note hidden></div>`;
+}
+function refreshVoiceNotes() {
+  const warning = Speech.getWarning();
+  document.querySelectorAll("[data-voice-note]").forEach((node) => {
+    node.textContent = warning ? "ℹ️ " + warning : "";
+    node.hidden = !warning;
+  });
+}
+
+function listenButtons(text, opts) {
+  const options = opts || {};
+  const base = options.small ? "btn btn--small" : "btn";
+  const disabled = Speech.supported() ? "" : " disabled";
+  return `<button type="button" class="${base} btn--gold" data-action="speak" data-slow="0" data-text="${esc(text)}"${disabled}>🔊 Anhören</button>` +
+    `<button type="button" class="${base} btn--ghost" data-action="speak" data-slow="1" data-text="${esc(text)}"${disabled}>🐢 Langsam</button>`;
+}
+
+function phraseLines(entry, opts) {
+  const options = opts || {};
+  const classes = ["phrase"];
+  if (options.hero) classes.push("phrase--hero");
+  if (options.compact) classes.push("phrase--compact");
+  return `<div class="${classes.join(" ")}">
+    <div class="phrase-line phrase-line--ro"><span class="line-label">Rumänisch</span><p lang="ro">${esc(entry.ro)}</p></div>
+    <div class="phrase-line phrase-line--de"><span class="line-label">Deutsch</span><p>${esc(entry.de)}</p></div>
+    <div class="phrase-line phrase-line--say"><span class="line-label">So sprichst du es</span><p>${esc(entry.say)}</p></div>
+    ${options.tip !== false && entry.tip ? `<div class="tip"><span aria-hidden="true">💡</span><div><strong>Tipp:</strong> ${esc(entry.tip)}</div></div>` : ""}
+  </div>`;
+}
+
+function soundCardHtml(soundTip) {
+  return `<article class="sound-card">
+    <div class="sound-head"><span class="sound-symbol">${esc(soundTip.sound)}</span><span class="sound-hint">${esc(soundTip.hint)}</span></div>
+    ${phraseLines(soundTip.example, { compact: true, tip: true })}
+    <div class="row gap wrap">${listenButtons(soundTip.example.ro, { small: true })}</div>
+  </article>`;
+}
+
+/* ============================================================
+   ANSICHT: LERNEN (Start + Lektion)
+   ============================================================ */
+function lessonCardHtml(lesson) {
+  const ls = Store.getLessonStats(lesson);
+  return `<article class="lesson-card card" data-theme="${lesson.theme}">
+    <div class="lesson-card-top">
+      <div class="lesson-icon" aria-hidden="true">${lesson.icon}</div>
+      <div><h3>${esc(lesson.title)}</h3><p class="lesson-sub">${esc(lesson.subtitle)}</p></div>
+    </div>
+    <div class="lesson-progress">
+      <div class="progress-head"><span>${ls.seen} von ${ls.total} geübt</span><span>${ls.secure} sicher</span></div>
+      <div class="bar" role="progressbar" aria-label="Lektion geübt: ${esc(lesson.title)}" aria-valuemin="0" aria-valuemax="${ls.total}" aria-valuenow="${ls.seen}"><span style="width:${ls.pctSeen}%"></span></div>
+    </div>
+    <button type="button" class="btn btn--ghost btn--wide" data-action="open-lesson" data-lesson="${lesson.id}">Lektion öffnen <span aria-hidden="true">→</span></button>
+  </article>`;
+}
+
+function viewLearn() {
+  const st = Store.state;
+  const stage = Store.currentStage();
+  const next = Store.nextStage();
+  const gs = Store.getGlobalStats();
+  const cont = DATA.lessons.find((l) => Store.getLessonStats(l).secure < l.entries.length) ||
+    DATA.lessons.find((l) => Store.getLessonStats(l).seen < l.entries.length) || DATA.lessons[0];
+
+  let nextHtml = "";
+  if (next) {
+    const xpLeft = Math.max(0, next.xp - st.xp);
+    const secLeft = Math.max(0, next.secure - gs.secure);
+    const xpPct = next.xp > 0 ? Math.min(100, (st.xp / next.xp) * 100) : 100;
+    const secPct = next.secure > 0 ? Math.min(100, (gs.secure / next.secure) * 100) : 100;
+    const pct = Math.round((xpPct + secPct) / 2);
+    nextHtml = `<div class="next-stage">
+      <div class="progress-head"><span>Nächste Stufe: <strong>${esc(next.title)}</strong></span><span>${pct} %</span></div>
+      <div class="bar bar--gold" role="progressbar" aria-label="Fortschritt zur nächsten Stufe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+      <div class="next-reqs">
+        <span class="req-chip ${xpLeft === 0 ? "is-ok" : ""}">${xpLeft === 0 ? "✓ Genug XP" : "• noch " + xpLeft + " XP"}</span>
+        <span class="req-chip ${secLeft === 0 ? "is-ok" : ""}">${secLeft === 0 ? "✓ Genug sichere Karten" : "• noch " + secLeft + (secLeft === 1 ? " sichere Karte" : " sichere Karten")}</span>
+      </div>
+    </div>`;
+  } else {
+    nextHtml = `<div class="next-stage next-stage--done"><strong>Alle 5 Stufen sind frei! 🏆</strong><p class="muted small">Du hast dir den ganzen Lernplan erarbeitet. Jetzt heißt es dranbleiben und sprechen.</p></div>`;
+  }
+
+  return `<div class="page-home">
+    <section class="hero card" aria-labelledby="home-title">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">Dein Rumänisch-Training</p>
+          <h1 id="home-title">Hallo, Ron! 👋</h1>
+          <p class="lead">Höre zu, sprich nach – und trau dich. Für den Alltag mit deinen Freunden.</p>
+        </div>
+        <div class="streak-badge" aria-label="Tages-Streak: ${st.streak} ${st.streak === 1 ? "Tag" : "Tage"}">
+          <span class="streak-fire" aria-hidden="true">🔥</span><strong>${st.streak}</strong><small>${st.streak === 1 ? "Tag" : "Tage"} Streak</small>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <span class="stat-pill">🏅 Stufe ${stage.n} / 5</span>
+        <span class="stat-pill">⭐ ${st.xp} XP</span>
+        <span class="stat-pill">🎤 ${gs.secure} ${gs.secure === 1 ? "sichere Karte" : "sichere Karten"}</span>
+      </div>
+      ${nextHtml}
+      <button type="button" class="btn btn--gold btn--wide btn--xl" data-action="continue" data-lesson="${cont.id}">▶ Weiter lernen</button>
+      <p class="hero-note">Startet bei der nächsten offenen Karte in <strong>${esc(cont.title)}</strong>.</p>
+      ${voiceNoteHtml()}
+    </section>
+
+    <section aria-labelledby="lessons-title">
+      <div class="section-head"><h2 id="lessons-title">Lektionen</h2><span class="muted small">${DATA.lessons.length} Themen · ${ALL_ENTRIES.length} Einträge</span></div>
+      <div class="lesson-grid">${DATA.lessons.map(lessonCardHtml).join("")}</div>
+    </section>
+
+    <section class="card guide-card" aria-labelledby="guide-title">
+      <div class="section-head section-head--flush">
+        <div><h2 id="guide-title">So sprichst du die Laute</h2><p class="muted small">Die 7 wichtigsten Laute – mit Beispiel zum Anhören.</p></div>
+        <button type="button" class="btn btn--ghost btn--small" data-action="toggle-guide" aria-expanded="${app.guideOpen ? "true" : "false"}" aria-controls="sound-guide">${app.guideOpen ? "Ausblenden" : "Anzeigen"}</button>
+      </div>
+      <div class="sound-chips" aria-hidden="true"><span class="sound-chip">ă</span><span class="sound-chip">â / î</span><span class="sound-chip">ș</span><span class="sound-chip">ț</span><span class="sound-chip">ce / ci</span><span class="sound-chip">ge / gi</span><span class="sound-chip">che / chi</span></div>
+      <div class="sound-grid" id="sound-guide" ${app.guideOpen ? "" : "hidden"}>${DATA.soundTips.map(soundCardHtml).join("")}</div>
+    </section>
+  </div>`;
+}
+
+function cardStatusHtml(entry) {
+  const rec = Store.getCard(entry.id);
+  if (!rec.seen && !rec.reps) return `<span class="status-chip">Noch offen</span>`;
+  let html = `<span class="status-chip status-chip--seen">Geübt</span>`;
+  if (rec.bestStars > 0) html += starsHtml(rec.bestStars);
+  return html;
+}
+
+function viewLesson() {
+  const lesson = getLesson(app.route.lessonId);
+  if (!lesson) return viewNotFound();
+  const ls = Store.getLessonStats(lesson);
+  const lp = Store.getLessonProgress(lesson.id);
+  const builderPool = lesson.entries.filter((e) => {
+    const toks = displayTokens(e.ro);
+    return toks.length >= 2 && toks.length <= 7;
+  });
+  const builderCount = Math.min(BUILDER_ROUNDS, builderPool.length);
+  const quizCount = Math.min(QUIZ_LENGTH, lesson.entries.length);
+  const theme = lesson.theme;
+
+  return `<div class="page-lesson">
+    <button type="button" class="back" data-action="back" data-to="home">← Alle Lektionen</button>
+    <section class="lesson-head card" data-theme="${theme}">
+      <div class="lesson-head-top">
+        <div class="lesson-icon" aria-hidden="true">${lesson.icon}</div>
+        <div><p class="eyebrow">Lektion · ${ls.total} Einträge</p><h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.subtitle)}</p></div>
+      </div>
+      <div>
+        <div class="progress-head"><span>${ls.seen} von ${ls.total} geübt</span><span>${ls.secure} sicher gesprochen</span></div>
+        <div class="bar" role="progressbar" aria-label="Lektion geübt" aria-valuemin="0" aria-valuemax="${ls.total}" aria-valuenow="${ls.seen}"><span style="width:${ls.pctSeen}%"></span></div>
+      </div>
+      ${voiceNoteHtml()}
+    </section>
+
+    <section class="mode-grid" aria-label="Lernmodi">
+      <button type="button" class="mode-card" data-action="open-mode" data-mode="flash">
+        <span class="mode-icon" aria-hidden="true">🎧</span><strong>Lernkarten & Hören</strong><span>Hören, langsam hören, nachsprechen, weiter.</span><em>${ls.seen} / ${ls.total} geübt</em>
+      </button>
+      <button type="button" class="mode-card" data-action="open-mode" data-mode="quiz">
+        <span class="mode-icon" aria-hidden="true">🧠</span><strong>Quiz</strong><span>${quizCount} Fragen · 4 Antworten · Bedeutung oder Hörverstehen.</span><em>${lp.quizPlays > 0 ? "Bestwert: " + lp.quizBest + " / " + quizCount : "Noch kein Quiz gespielt"}</em>
+      </button>
+      <button type="button" class="mode-card" data-action="open-mode" data-mode="builder" ${builderCount ? "" : "disabled"}>
+        <span class="mode-icon" aria-hidden="true">🧱</span><strong>Satzbau</strong><span>${builderCount} Sätze · Bausteine antippen und richtig zusammensetzen.</span><em>${lp.builderSolved} ${lp.builderSolved === 1 ? "Satz" : "Sätze"} bisher gelöst</em>
+      </button>
+    </section>
+
+    <section aria-labelledby="entries-title">
+      <div class="section-head"><h2 id="entries-title">Alle Einträge</h2><span class="muted small">Rumänisch · Deutsch · So sprichst du es</span></div>
+      <div class="phrase-list">
+        ${lesson.entries.map((e, i) => `<article class="phrase-item card" data-entry-id="${e.id}">
+          <div class="phrase-item-head"><span class="num">${String(i + 1).padStart(2, "0")}</span><span class="phrase-status">${cardStatusHtml(e)}</span></div>
+          ${phraseLines(e, { compact: true, tip: true })}
+          <div class="row gap wrap">${listenButtons(e.ro, { small: true })}</div>
+        </article>`).join("")}
+      </div>
+    </section>
+  </div>`;
+}
+
+function viewNotFound() {
+  return `<section class="summary card">
+    <div class="summary-emoji" aria-hidden="true">🧭</div>
+    <h1>Hier ist nichts …</h1>
+    <p class="muted">Diese Ansicht gibt es nicht. Kein Problem – zurück zum Lernen.</p>
+    <div class="summary-actions"><button type="button" class="btn btn--gold" data-action="back" data-to="home">Zur Startseite</button></div>
+  </section>`;
+}
+
+/* ============================================================
+   ANSICHT: LERNKARTEN
+   ============================================================ */
+function wordMarksHtml(marks) {
+  const legend = `<div class="word-legend" aria-hidden="true"><span><i class="dot dot--hit"></i>getroffen</span><span><i class="dot dot--near"></i>fast getroffen</span><span><i class="dot dot--miss"></i>anders oder gefehlt</span></div>`;
+  const chips = marks.map((w) => {
+    const sr = w.status === "miss" ? " (fehlt oder anders)" : w.status === "near" ? " (fast getroffen)" : " (getroffen)";
+    return `<span class="word-mark word-mark--${w.status}">${esc(w.text)}<span class="sr-only">${sr}</span></span>`;
+  }).join("");
+  return `<div class="word-marks" aria-label="Wortvergleich">${chips}</div>${legend}`;
+}
+
+function flashResultHtml(result) {
+  const tone = result.tone || "low";
+  const icon = result.source === "self" ? (tone === "great" ? "😃" : tone === "ok" ? "🙂" : "💪") : (tone === "great" ? "🎉" : tone === "ok" ? "👍" : "💪");
+  return `<div class="result result--${tone}" role="status" aria-live="polite">
+    <div class="result-head">
+      <span class="result-icon" aria-hidden="true">${icon}</span>
+      <div>
+        ${result.source === "mic" ? `<div class="result-score">${result.score} % <span class="score-word">getroffen</span></div>` : `<div class="result-score result-score--self">${esc(result.selfLabel)}</div>`}
+        <div class="result-sub">${esc(result.feedback)}</div>
+      </div>
+    </div>
+    ${starsHtml(result.stars, { animate: true })}
+    ${result.heard ? `<p class="heard"><span>Erkannt:</span>„${esc(result.heard)}“</p>` : ""}
+    ${result.words ? wordMarksHtml(result.words) : ""}
+    <div class="result-xp">${result.xp > 0 ? "+" + result.xp + " XP" : "0 XP – weiter üben"}</div>
+  </div>
+  <div class="retry-row"><button type="button" class="btn btn--ghost btn--wide" data-action="flash-retry">🔄 Nochmal sprechen</button></div>`;
+}
+
+function listingBoxHtml(action) {
+  return `<div class="listening-box">
+    <div class="mic-orb" aria-hidden="true">🎤</div>
+    <div class="listening-title">Ich höre zu …</div>
+    <p class="listening-sub">Sprich den Satz jetzt laut auf Rumänisch.</p>
+    <p class="live-text" data-live-heard>…</p>
+    <button type="button" class="btn btn--ghost btn--wide" data-action="${action}">⏹ Stoppen</button>
+  </div>`;
+}
+
+function selfPanelHtml(action, prefix, errorCode, showRetry) {
+  const goodPts = action === "self-assess" ? "+12 XP" : "8 Punkte";
+  const okPts = action === "self-assess" ? "+6 XP" : "5 Punkte";
+  const badPts = "0 " + (action === "self-assess" ? "XP" : "Punkte");
+  return `<div class="self-panel">
+    ${errorCode ? `<div class="notice notice--warn"><span aria-hidden="true">ℹ️</span><span>${esc(micErrorText(errorCode))}</span></div>` : ""}
+    <h3 class="self-title">Selbst-Bewertung</h3>
+    <p class="self-sub">${errorCode ? "Bewerte dich fair – das zählt genauso." : "Wie gut hast du den Satz gesprochen?"}</p>
+    <div class="self-buttons">
+      <button type="button" class="self-btn" data-action="${action}" data-level="good"><span>😃 Konnte ich gut sprechen</span><small>${goodPts}</small></button>
+      <button type="button" class="self-btn" data-action="${action}" data-level="ok"><span>🙂 Ging so</span><small>${okPts}</small></button>
+      <button type="button" class="self-btn" data-action="${action}" data-level="again"><span>🔁 Nochmal üben</span><small>${badPts}</small></button>
+    </div>
+    ${showRetry ? `<button type="button" class="btn btn--ghost btn--wide btn--retry" data-action="${prefix}">🎤 Mikrofon erneut versuchen</button>` : ""}
+  </div>`;
+}
+
+function flashPracticeHtml(entry) {
+  const f = app.flash;
+  if (!f) return "";
+  if (f.result) return flashResultHtml(f.result);
+  if (f.listening) return listingBoxHtml("flash-mic");
+  if (f.selfMode) return selfPanelHtml("self-assess", "flash-mic", f.error, Rec.isSupported());
+  return `<button type="button" class="btn btn--violet btn--wide btn--xl practice-cta" data-action="flash-mic">🎤 Nachsprechen</button>
+    <p class="practice-hint">Tippe auf den Knopf und sprich den Satz laut nach. Ich vergleiche, was ich höre.</p>`;
+}
+
+function viewFlashSummary(lesson) {
+  const f = app.flash;
+  const ls = Store.getLessonStats(lesson);
+  return `<div class="summary card">
+    <div class="summary-emoji" aria-hidden="true">🎉</div>
+    <p class="eyebrow">Lernkarten</p>
+    <h1>Lektion geschafft!</h1>
+    <p class="summary-lead">„${esc(lesson.title)}“ ist durchgearbeitet.</p>
+    <div class="summary-stats">
+      <div class="summary-stat"><b>${lesson.entries.length}</b><span>Karten in der Runde</span></div>
+      <div class="summary-stat"><b>${ls.secure} / ${ls.total}</b><span>sicher gesprochen</span></div>
+      <div class="summary-stat"><b>${f.xpEarned}</b><span>XP in dieser Runde</span></div>
+    </div>
+    <p class="muted">${ls.secure >= ls.total ? "Alle Karten sitzen sicher – stark!" : "Jede Runde macht dich sicherer. Du kannst jederzeit hier weitermachen."}</p>
+    <div class="summary-actions">
+      <button type="button" class="btn btn--ghost" data-action="flash-restart" data-lesson="${lesson.id}">🔄 Nochmal von vorn</button>
+      <button type="button" class="btn btn--gold" data-action="back" data-to="lesson">Zur Lektion</button>
+    </div>
+  </div>`;
+}
+
+function viewFlash() {
+  const f = app.flash;
+  if (!f) return viewNotFound();
+  const lesson = getLesson(f.lessonId);
+  if (!lesson) return viewNotFound();
+  const total = lesson.entries.length;
+  if (f.finished) return viewFlashSummary(lesson);
+  const entry = lesson.entries[f.index];
+  if (!entry) return viewFlashSummary(lesson);
+  const rec = Store.getCard(entry.id);
+  const isLast = f.index === total - 1;
+  const doneUnits = f.index + (f.result ? 1 : 0);
+  const pct = Math.round((doneUnits / total) * 100);
+
+  let after = "";
+  if (f.result) {
+    after = `<button type="button" class="btn btn--gold btn--wide btn--xl" data-action="flash-next">${isLast ? "Lektion abschließen 🎉" : "Weiter →"}</button>`;
+  } else if (!f.listening) {
+    after = `<button type="button" class="btn btn--ghost btn--wide" data-action="flash-next">Weiter ohne Sprechen →</button>`;
+  }
+
+  return `<div class="session">
+    <div class="session-top">
+      <button type="button" class="back" data-action="back" data-to="lesson">← Lektion</button>
+      <span class="pill">Karte ${f.index + 1} / ${total}</span>
+      <span class="pill pill--soft">${lesson.icon} ${esc(lesson.shortTitle)}</span>
+    </div>
+    <div class="bar bar--session" role="progressbar" aria-label="Kartenfortschritt" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${doneUnits}"><span style="width:${pct}%"></span></div>
+    <article class="flash-card card" data-entry-id="${entry.id}">
+      <div class="flash-meta">
+        <span class="eyebrow">Lernkarte · ${esc(lesson.title)}</span>
+        <span class="best-stars">${rec.bestStars > 0 ? "Bestwert " + starsHtml(rec.bestStars) : "Noch kein Bestwert"}</span>
+      </div>
+      ${phraseLines(entry, { hero: true, tip: true })}
+      <div class="audio-row">${listenButtons(entry.ro)}</div>
+      ${voiceNoteHtml()}
+      <div class="practice-zone" aria-live="polite">${flashPracticeHtml(entry)}</div>
+    </article>
+    ${after}
+  </div>`;
+}
+
+/* ============================================================
+   ANSICHT: QUIZ
+   ============================================================ */
+function viewQuizSummary() {
+  const q = app.quiz;
+  if (!q) return viewNotFound();
+  const total = q.questions.length;
+  const pct = total ? Math.round((q.correct / total) * 100) : 0;
+  const stars = starsFromPercent(pct);
+  return `<div class="summary card">
+    <div class="summary-emoji" aria-hidden="true">🧠</div>
+    <p class="eyebrow">Quiz</p>
+    <h1>${pct >= 50 ? "Quiz geschafft!" : "Runde beendet"}</h1>
+    <p class="summary-lead">${q.correct} von ${total} richtig · ${pct} %</p>
+    ${starsHtml(stars, { animate: true, size: "lg" })}
+    <div class="summary-stats">
+      <div class="summary-stat"><b>${q.correct}</b><span>richtige Antworten</span></div>
+      <div class="summary-stat"><b>${total - q.correct}</b><span>zum Nachüben</span></div>
+      <div class="summary-stat"><b>+${q.xp}</b><span>XP gesammelt</span></div>
+    </div>
+    <p class="muted">${pct >= 70 ? "Stark! Die Sätze sitzen schon gut." : "Guter Anfang – hör die Sätze noch einmal an und probier es gleich noch mal."}</p>
+    <div class="summary-actions">
+      <button type="button" class="btn btn--ghost" data-action="quiz-restart" data-lesson="${q.lessonId}">🔄 Nochmal</button>
+      <button type="button" class="btn btn--gold" data-action="back" data-to="lesson">Zur Lektion</button>
+    </div>
+  </div>`;
+}
+
+function viewQuiz() {
+  const q = app.quiz;
+  if (!q) return viewNotFound();
+  const lesson = getLesson(q.lessonId);
+  if (!lesson) return viewNotFound();
+  if (q.finished) return viewQuizSummary();
+  const question = q.questions[q.index];
+  const entry = ENTRY_BY_ID[question.entryId];
+  if (!entry) return viewQuizSummary();
+  const total = q.questions.length;
+  const isLast = q.index === total - 1;
+  const pct = Math.round(((q.index + (q.answered ? 1 : 0)) / total) * 100 || 0);
+  const wasCorrect = q.wasCorrect === true;
+
+  const optionsHtml = question.options.map((entryId, idx) => {
+    const opt = ENTRY_BY_ID[entryId];
+    if (!opt) return "";
+    const isCorrectOpt = entryId === question.entryId;
+    const isSelected = q.selected === idx;
+    let cls = "option";
+    let mark = "";
+    if (q.answered) {
+      if (isCorrectOpt) { cls += " option--correct"; mark = "✓"; }
+      else if (isSelected) { cls += " option--wrong"; mark = "✗"; }
+    }
+    const label = question.type === "de" ? opt.ro : opt.de;
+    return `<button type="button" class="${cls}" data-action="quiz-answer" data-index="${idx}" ${q.answered ? "disabled" : ""}><span class="opt-text"${question.type === "de" ? " lang=\"ro\"" : ""}>${esc(label)}</span>${mark ? `<span class="opt-mark" aria-hidden="true">${mark}</span>` : ""}</button>`;
+  }).join("");
+
+  const promptHtml = question.type === "audio"
+    ? `<p class="eyebrow">Hörverstehen</p><h1 class="quiz-question">Was bedeutet das?</h1>
+       <div class="audio-row">${listenButtons(entry.ro)}</div>
+       ${voiceNoteHtml()}
+       <p class="quiz-hint">Hör zu und wähle die deutsche Bedeutung.</p>`
+    : `<p class="eyebrow">Deutsch → Rumänisch</p><h1 class="quiz-question">Was heißt das auf Rumänisch?</h1>
+       <div class="prompt-de"><span class="line-label">Deutsch</span><p>${esc(entry.de)}</p></div>
+       <p class="quiz-hint">Wähle die richtige rumänische Version.</p>`;
+
+  return `<div class="session">
+    <div class="session-top">
+      <button type="button" class="back" data-action="back" data-to="lesson">← Lektion</button>
+      <span class="pill">Frage ${q.index + 1} / ${total}</span>
+      <span class="pill pill--gold">${q.correct} richtig</span>
+    </div>
+    <div class="bar bar--session bar--violet" role="progressbar" aria-label="Quizfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+    <article class="quiz-card card" data-qtype="${question.type}" data-entry-id="${entry.id}">
+      ${promptHtml}
+      <div class="options" role="group" aria-label="Antwortmöglichkeiten">${optionsHtml}</div>
+      ${q.answered ? `<div class="reveal">
+        <div class="feedback ${wasCorrect ? "good" : "bad"}" role="status"><span aria-hidden="true">${wasCorrect ? "✅" : "❌"}</span> ${wasCorrect ? "Richtig! +" + XP_QUIZ_CORRECT + " XP" : "Leider nicht. Richtig ist: „" + esc(entry.ro) + "“"}</div>
+        ${phraseLines(entry, { tip: true })}
+        <div class="audio-row">${listenButtons(entry.ro)}</div>
+        <button type="button" class="btn btn--gold btn--wide btn--xl" data-action="quiz-next">${isLast ? "Ergebnis ansehen" : "Weiter →"}</button>
+      </div>` : ""}
+    </article>
+  </div>`;
+}
+
+/* ============================================================
+   ANSICHT: SATZBAU
+   ============================================================ */
+function viewBuilderSummary(lesson) {
+  const b = app.builder;
+  if (!b) return viewNotFound();
+  const total = b.rounds.length;
+  const pct = total ? Math.round((b.solvedCount / total) * 100) : 0;
+  const stars = starsFromPercent(pct);
+  return `<div class="summary card">
+    <div class="summary-emoji" aria-hidden="true">🧱</div>
+    <p class="eyebrow">Satzbau · ${esc(lesson.shortTitle)}</p>
+    <h1>${b.solvedCount === total ? "Satzbau geschafft!" : "Runde beendet"}</h1>
+    <p class="summary-lead">${b.solvedCount} von ${total} Sätzen richtig gebaut.</p>
+    ${starsHtml(stars, { animate: true, size: "lg" })}
+    <div class="summary-stats">
+      <div class="summary-stat"><b>${b.solvedCount} / ${total}</b><span>richtig gebaut</span></div>
+      <div class="summary-stat"><b>+${b.xpEarned}</b><span>XP gesammelt</span></div>
+      <div class="summary-stat"><b>${b.attemptsTotal}</b><span>Prüfungen</span></div>
+    </div>
+    <p class="muted">${b.solvedCount === total ? "Die Satzstellung sitzt! Versuch es beim nächsten Mal mit dem Quiz oder der Challenge." : "Tipp: Höre dir die Sätze in den Lernkarten noch einmal langsam an."}</p>
+    <div class="summary-actions">
+      <button type="button" class="btn btn--ghost" data-action="builder-restart" data-lesson="${lesson.id}">🔄 Nochmal bauen</button>
+      <button type="button" class="btn btn--gold" data-action="back" data-to="lesson">Zur Lektion</button>
+    </div>
+  </div>`;
+}
+
+function viewBuilder() {
+  const b = app.builder;
+  if (!b) return viewNotFound();
+  const lesson = getLesson(b.lessonId);
+  if (!lesson) return viewNotFound();
+  if (b.finished) return viewBuilderSummary(lesson);
+  const round = b.rounds[b.index];
+  const entry = round ? ENTRY_BY_ID[round.entryId] : null;
+  if (!entry) return viewBuilderSummary(lesson);
+  const total = b.rounds.length;
+  const isLast = b.index === total - 1;
+  const pct = Math.round((b.index / total) * 100 || 0);
+
+  const solvedHtml = `<div class="answer-zone answer-zone--solved" aria-label="Dein Satz">${b.answer.map((t) => `<span class="token token--placed">${esc(t.text)}</span>`).join("")}</div>
+    <div class="feedback good" role="status">✅ Richtig gebaut! +${b.lastXp} XP</div>
+    <div class="reveal">
+      ${phraseLines(entry, { tip: true })}
+      <div class="audio-row">${listenButtons(entry.ro)}</div>
+      <button type="button" class="btn btn--gold btn--wide btn--xl" data-action="builder-next">${isLast ? "Ergebnis ansehen" : "Weiter →"}</button>
+    </div>`;
+
+  const activeHtml = `<p class="quiz-hint">Tippe die rumänischen Bausteine in der richtigen Reihenfolge an.</p>
+    <div class="answer-zone${b.shake ? " shake" : ""}" aria-label="Dein Satz">
+      ${b.answer.length ? b.answer.map((t) => `<button type="button" class="token token--placed" data-action="builder-remove" data-key="${t.key}">${esc(t.text)}</button>`).join("") : `<span class="placeholder">Deine Satzbausteine erscheinen hier …</span>`}
+    </div>
+    <div class="bank" aria-label="Bausteine">
+      ${b.bank.map((t) => `<button type="button" class="token" data-action="builder-token" data-key="${t.key}">${esc(t.text)}</button>`).join("")}
+    </div>
+    ${b.feedback ? `<p class="feedback bad" role="status" style="margin-bottom:12px">${esc(b.feedback)}</p>` : ""}
+    <div class="builder-actions">
+      <button type="button" class="btn btn--ghost" data-action="builder-clear" ${b.answer.length === 0 ? "disabled" : ""}>Leeren</button>
+      <button type="button" class="btn btn--gold btn--grow" data-action="builder-check" ${b.bank.length > 0 ? "disabled" : ""}>Prüfen</button>
+    </div>`;
+
+  return `<div class="session">
+    <div class="session-top">
+      <button type="button" class="back" data-action="back" data-to="lesson">← Lektion</button>
+      <span class="pill">Satz ${b.index + 1} / ${total}</span>
+      <span class="pill pill--gold">${b.solvedCount} gelöst</span>
+    </div>
+    <div class="bar bar--session bar--violet" role="progressbar" aria-label="Satzbau-Fortschritt" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${b.index + (b.answered ? 1 : 0)}"><span style="width:${pct}%"></span></div>
+    <article class="builder-card card" data-entry-id="${entry.id}">
+      <p class="eyebrow">Satzbau</p>
+      <h1 class="quiz-question">Bau den Satz</h1>
+      <div class="prompt-de"><span class="line-label">Deutsch</span><p>${esc(entry.de)}</p></div>
+      ${b.answered ? solvedHtml : activeHtml}
+    </article>
+  </div>`;
+}
+
+/* ============================================================
+   ANSICHT: SPRECH-CHALLENGE
+   ============================================================ */
+function viewChallengeIntro() {
+  const ch = Store.state.challenge;
+  const recOk = Rec.isSupported();
+  return `<div class="page-challenge">
+    <section class="challenge-intro card" aria-labelledby="challenge-title">
+      <div class="challenge-hero-emoji" aria-hidden="true">🎤</div>
+      <p class="eyebrow">Sprech-Challenge</p>
+      <h1 id="challenge-title">5 Sätze. 60 Sekunden. Deine Stimme.</h1>
+      <p class="lead">Höre jeden Satz, sprich ihn nach und sammle Punkte. Deine Serie macht jeden Treffer wertvoller.</p>
+      <div class="rule-grid">
+        <div class="rule"><span aria-hidden="true">🎧</span><div><strong>Hören & nachsprechen</strong><p>Die Sätze kommen aus allen Lektionen. Du siehst sie in drei Zeilen.</p></div></div>
+        <div class="rule"><span aria-hidden="true">⭐</span><div><strong>0 bis 10 Punkte pro Satz</strong><p>5 Sterne = 10, 4 = 8, 3 = 6, 2 = 3, 1 = 0 Punkte. „Nochmal üben“ = 0.</p></div></div>
+        <div class="rule"><span aria-hidden="true">🔥</span><div><strong>Serien-Bonus</strong><p>Jeder gute Satz in Folge bringt +1, +2, dann +3 Bonuspunkte (höchstens +3).</p></div></div>
+      </div>
+      <div class="notice notice--info"><span aria-hidden="true">🎙️</span><span>${recOk ? "Spracherkennung ist vorhanden. Beim ersten Start fragt Chrome nach dem Mikrofon." : "Spracherkennung ist in diesem Browser nicht verfügbar. Du bewertest dich nach jedem Satz selbst – fair und ohne Mikrofon."}</span></div>
+      <div class="best-box">
+        <div><span class="muted small">Persönlicher Rekord</span><strong>${ch.best} Punkte</strong></div>
+        <div><span class="muted small">Runden</span><strong>${ch.plays}</strong></div>
+        <div><span class="muted small">Beste Serie</span><strong>${ch.bestSeries}</strong></div>
+      </div>
+      ${voiceNoteHtml()}
+      <button type="button" class="btn btn--gold btn--wide btn--xl" data-action="challenge-start">🚀 Challenge starten</button>
+      <p class="practice-hint">Der Timer startet mit dem Klick. Mit „Beenden“ kannst du die Runde jederzeit abschließen.</p>
+    </section>
+  </div>`;
+}
+
+function challengeResultBlock(result) {
+  const c = app.challenge;
+  const tone = result.tone || "low";
+  const icon = tone === "great" ? "🎉" : tone === "ok" ? "👍" : "💪";
+  const isLast = c && c.index + 1 >= c.items.length;
+  let pointsLine = "Keine Punkte · Serie zurückgesetzt";
+  if (result.base > 0) {
+    pointsLine = "Basis " + result.base + (result.bonus > 0 ? " + Serie " + result.bonus : "") + " · Serie " + result.series;
+  }
+  return `<div class="result result--${tone}" role="status" aria-live="polite">
+    <div class="result-head">
+      <span class="result-icon" aria-hidden="true">${icon}</span>
+      <div>
+        ${result.source === "mic" ? `<div class="result-score">${result.score} % <span class="score-word">getroffen</span></div>` : `<div class="result-score result-score--self">${esc(result.selfLabel)}</div>`}
+        <div class="result-sub">${esc(result.feedback)}</div>
+      </div>
+    </div>
+    ${starsHtml(result.stars, { animate: true })}
+    ${result.heard ? `<p class="heard"><span>Erkannt:</span>„${esc(result.heard)}“</p>` : ""}
+    ${result.words ? wordMarksHtml(result.words) : ""}
+    <div class="result-points"><strong>+${result.points} Punkte</strong><span>${pointsLine}</span></div>
+  </div>
+  <button type="button" class="btn btn--gold btn--wide btn--xl" data-action="challenge-next">${isLast ? "Ergebnis ansehen 🏁" : "Weiter →"}</button>`;
+}
+
+function challengePracticeHtml(entry) {
+  const c = app.challenge;
+  if (!c) return "";
+  if (c.result) return challengeResultBlock(c.result);
+  if (c.listening) return listingBoxHtml("challenge-mic");
+  if (c.selfMode) return selfPanelHtml("challenge-self", "challenge-mic", c.error, Rec.isSupported());
+  return `<button type="button" class="btn btn--violet btn--wide btn--xl practice-cta" data-action="challenge-mic">🎤 Jetzt nachsprechen</button>
+    <p class="practice-hint">Hör den Satz, sprich ihn laut nach und hol dir Punkte. Die Serie steigt mit jedem guten Satz.</p>`;
+}
+
+function viewChallengeResult() {
+  const c = app.challenge;
+  if (!c || !c.roundResult) return viewChallengeIntro();
+  const r = c.roundResult;
+  const stars = challengeStars(r.score);
+  const emoji = r.newRecord ? "🏆" : r.reason === "time" ? "⏱️" : "🎉";
+  const eyebrow = r.reason === "time" ? "Zeit um!" : r.reason === "complete" ? "Runde geschafft!" : "Challenge beendet";
+  let text = "Gute Runde! Jede Wiederholung bringt dich weiter.";
+  if (r.score >= 35) text = "Starke Runde! Deine Aussprache wird sicherer.";
+  else if (r.score >= 20) text = "Solide Runde! Mit jeder Wiederholung kommt mehr Sicherheit.";
+  return `<section class="summary card challenge-summary">
+    <div class="summary-emoji" aria-hidden="true">${emoji}</div>
+    <p class="eyebrow">Sprech-Challenge · ${eyebrow}</p>
+    <h1>${r.score} Punkte</h1>
+    ${r.newRecord ? `<p class="record-badge">🏆 Neuer persönlicher Rekord!</p>` : `<p class="summary-lead">Persönlicher Rekord: ${Store.state.challenge.best} Punkte</p>`}
+    ${starsHtml(stars, { animate: true, size: "lg" })}
+    <div class="summary-stats">
+      <div class="summary-stat"><b>${r.done} / ${r.total}</b><span>Sätze geschafft</span></div>
+      <div class="summary-stat"><b>${r.bestSeries}</b><span>beste Serie</span></div>
+      <div class="summary-stat"><b>+${r.xp}</b><span>XP gesammelt</span></div>
+    </div>
+    <p class="muted">${text}</p>
+    <div class="summary-actions">
+      <button type="button" class="btn btn--ghost" data-action="back" data-to="challenge-home">Zur Übersicht</button>
+      <button type="button" class="btn btn--gold" data-action="challenge-start">🔄 Nochmal spielen</button>
+    </div>
+  </section>`;
+}
+
+function viewChallenge() {
+  const c = app.challenge;
+  if (!c) return viewChallengeIntro();
+  if (c.finished) return viewChallengeResult();
+  const entry = c.items[c.index];
+  if (!entry) return viewChallengeIntro();
+  const timerPct = Math.max(0, Math.min(100, (c.secondsLeft / CHALLENGE_SECONDS) * 100));
+  const urgent = c.secondsLeft <= 10;
+  return `<div class="session challenge-play">
+    <div class="session-top">
+      <button type="button" class="btn btn--small btn--ghost" data-action="challenge-end">Beenden</button>
+      <span class="pill">Satz ${c.index + 1} / ${c.items.length}</span>
+      <span class="pill pill--soft">🔥 Serie ${c.series}</span>
+    </div>
+    <div class="challenge-hud" aria-label="Challenge-Werte">
+      <div class="hud-box${urgent ? " hud-box--urgent" : ""}" data-timer-box><b data-timer>${c.secondsLeft} s</b><span>Zeit</span></div>
+      <div class="hud-box"><b>${c.score}</b><span>Punkte</span></div>
+      <div class="hud-box"><b>${c.bestSeries}</b><span>Beste Serie</span></div>
+    </div>
+    <div class="bar bar--session${urgent ? " bar--urgent" : ""}" data-timer-bar role="progressbar" aria-label="Verbleibende Zeit" aria-valuemin="0" aria-valuemax="${CHALLENGE_SECONDS}" aria-valuenow="${c.secondsLeft}"><span data-timer-fill style="width:${timerPct}%"></span></div>
+    <article class="flash-card card challenge-card" data-entry-id="${entry.id}">
+      <div class="flash-meta">
+        <span class="eyebrow">Hör zu & sprich nach</span>
+        <span class="best-stars">Aktuelle Serie: 🔥 ${c.series}</span>
+      </div>
+      ${phraseLines(entry, { hero: true, tip: true })}
+      <div class="audio-row">${listenButtons(entry.ro)}</div>
+      ${voiceNoteHtml()}
+      <div class="practice-zone" aria-live="polite">${challengePracticeHtml(entry)}</div>
+    </article>
+  </div>`;
+}
+
+/* ============================================================
+   ANSICHT: GRAMMATIK
+   ============================================================ */
+function viewGrammar() {
+  const sections = DATA.grammar.map((sec) => {
+    const open = app.grammarOpen.has(sec.id);
+    const rules = sec.rules && sec.rules.length ? `<ul class="rule-list">${sec.rules.map((r) => `<li>${r}</li>`).join("")}</ul>` : "";
+    const tables = sec.tables && sec.tables.length ? `<div class="conj-grid">${sec.tables.map((t) => `<div class="conj-card"><h3>${esc(t.title)}</h3><ul>${t.rows.map((row) => `<li><span lang="ro">${esc(row[0])}</span><span>${esc(row[1])}</span></li>`).join("")}</ul></div>`).join("")}</div>` : "";
+    const sounds = sec.kind === "sounds" ? `<div class="sound-grid">${DATA.soundTips.map(soundCardHtml).join("")}</div><ul class="rule-list">${DATA.pronRules.map((r) => `<li>${r}</li>`).join("")}</ul>` : "";
+    const examples = sec.examples && sec.examples.length ? `<div class="grammar-examples"><h3 class="mini-head">Beispiele zum Anhören und Nachsprechen</h3>${sec.examples.map((ex) => `<article class="example card card--inset">${phraseLines(ex, { tip: true })}<div class="row gap wrap example-audio">${listenButtons(ex.ro, { small: true })}</div></article>`).join("")}</div>` : "";
+    return `<section class="acc card${open ? " is-open" : ""}">
+      <h2 class="acc-h"><button type="button" class="acc-toggle" data-action="grammar-toggle" data-section="${sec.id}" aria-expanded="${open ? "true" : "false"}" aria-controls="acc-${sec.id}"><span class="acc-icon" aria-hidden="true">${sec.icon}</span><span class="acc-title">${esc(sec.title)}</span><span class="acc-chevron" aria-hidden="true">${open ? "▲" : "▼"}</span></button></h2>
+      <div class="acc-body" id="acc-${sec.id}" ${open ? "" : "hidden"}>
+        <p class="acc-intro">${esc(sec.intro)}</p>
+        ${tables}
+        ${rules}
+        ${sounds}
+        ${examples}
+      </div>
+    </section>`;
+  }).join("");
+
+  return `<div class="page-grammar">
+    <div class="page-head"><p class="eyebrow">Mini-Grammatik</p><h1>Rumänisch, kurz erklärt</h1><p class="lead">Die Regeln, die du für den Alltag brauchst – mit Beispielsätzen zum Anhören und Nachsprechen.</p></div>
+    <div class="notice notice--info"><span aria-hidden="true">🎧</span><span>Tipp: Öffne einen Abschnitt, hör dir die Beispiele an und sprich sie laut nach.</span></div>
+    ${voiceNoteHtml()}
+    <div class="accordion" style="margin-top:14px">${sections}</div>
+  </div>`;
+}
+
+/* ============================================================
+   ANSICHT: FORTSCHRITT
+   ============================================================ */
+function viewProgress() {
+  const st = Store.state;
+  const stage = Store.currentStage();
+  const next = Store.nextStage();
+  const gs = Store.getGlobalStats();
+
+  const stagesHtml = DATA.stages.map((s) => {
+    const unlocked = st.xp >= s.xp && gs.secure >= s.secure;
+    const isCurrent = s.n === stage.n;
+    const isDone = unlocked && !isCurrent;
+    const status = isCurrent ? "Deine Stufe" : isDone ? "Freigeschaltet" : "Noch offen";
+    const cls = "stage" + (isCurrent ? " stage--current" : isDone ? " stage--done" : "");
+    const xpOk = st.xp >= s.xp;
+    const secOk = gs.secure >= s.secure;
+    return `<div class="${cls}">
+      <div class="stage-num" aria-hidden="true">${isDone ? "✓" : s.n}</div>
+      <div>
+        <div class="stage-title"><span>Stufe ${s.n}: ${esc(s.title)}</span><span class="stage-state">${status}</span></div>
+        <p class="stage-desc">${esc(s.desc)}</p>
+        <div class="stage-reqs">
+          <span class="req-chip${xpOk ? " is-ok" : ""}">${xpOk ? "✓" : "•"} ${s.xp} XP${xpOk ? "" : " · noch " + (s.xp - st.xp)}</span>
+          <span class="req-chip${secOk ? " is-ok" : ""}">${secOk ? "✓" : "•"} ${s.secure} sichere Karten${secOk ? "" : " · noch " + (s.secure - gs.secure)}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  let nextText = "Alle 5 Stufen sind freigeschaltet. Stark – jetzt dranbleiben und sprechen!";
+  if (next) {
+    const xpLeft = Math.max(0, next.xp - st.xp);
+    const secLeft = Math.max(0, next.secure - gs.secure);
+    nextText = "Nächste Stufe: „" + next.title + "“ – noch " + xpLeft + " XP und " + secLeft + (secLeft === 1 ? " sichere Karte." : " sichere Karten.");
+  }
+
+  const statCards = [
+    { icon: "⭐", value: st.xp, label: "XP gesamt" },
+    { icon: "🏅", value: "Stufe " + stage.n + " / 5", label: stage.title },
+    { icon: "🔥", value: st.streak, label: (st.streak === 1 ? "Tag" : "Tage") + " Streak · Rekord " + st.bestStreak },
+    { icon: "🎤", value: gs.secure + " / " + gs.total, label: "Karten sicher gesprochen" },
+    { icon: "🏆", value: st.challenge.best, label: "Challenge-Rekord · " + st.challenge.plays + (st.challenge.plays === 1 ? " Runde" : " Runden") },
+    { icon: "🧠", value: st.quiz.correct + " / " + st.quiz.total, label: "Quizfragen richtig" }
+  ].map((c) => `<div class="stat-card"><span aria-hidden="true">${c.icon}</span><b>${esc(c.value)}</b><small>${esc(c.label)}</small></div>`).join("");
+
+  const lessonsHtml = DATA.lessons.map((lesson) => {
+    const ls = Store.getLessonStats(lesson);
+    return `<div class="progress-lesson">
+      <div class="progress-lesson-head"><span>${lesson.icon} ${esc(lesson.shortTitle)}</span><span class="muted">${ls.seen} / ${ls.total} geübt · ${ls.secure} sicher</span></div>
+      <div class="bar" role="progressbar" aria-label="Lektion geübt: ${esc(lesson.title)}" aria-valuemin="0" aria-valuemax="${ls.total}" aria-valuenow="${ls.seen}"><span style="width:${ls.pctSeen}%"></span></div>
+    </div>`;
+  }).join("");
+
+  return `<div class="page-progress">
+    <div class="page-head"><p class="eyebrow">Fortschritt</p><h1>Dein Weg auf Rumänisch</h1><p class="lead">XP, Stufen und Streak bleiben auf diesem Gerät gespeichert – auch offline. Dein Fortschritt pro Lektion und pro Karte zählt mit.</p></div>
+    <div class="stat-grid">${statCards}</div>
+    <p class="level-note">${esc(nextText)}</p>
+
+    <section aria-labelledby="stage-title" style="margin-top:22px">
+      <div class="section-head"><h2 id="stage-title">Stufen-Lernplan</h2><span class="muted small">${gs.secure} ${gs.secure === 1 ? "sichere Karte" : "sichere Karten"} · ${st.xp} XP</span></div>
+      <div class="stage-list">${stagesHtml}</div>
+    </section>
+
+    <section aria-labelledby="lesson-progress-title">
+      <div class="section-head"><h2 id="lesson-progress-title">Fortschritt pro Lektion</h2><span class="muted small">geübt = mindestens einmal gesehen</span></div>
+      <div class="card progress-lessons">${lessonsHtml}</div>
+    </section>
+  </div>`;
+}
+
+/* ============================================================
+   ANSICHT: EINSTELLUNGEN
+   ============================================================ */
+function supportItemHtml(stateClass, title, text) {
+  return `<div class="support-item"><span class="support-dot support-dot--${stateClass}" aria-hidden="true"></span><div><strong>${esc(title)}</strong><p>${esc(text)}</p></div></div>`;
+}
+
+function viewSettings() {
+  const st = Store.state;
+  const sel = Speech.getSelection();
+  const voiceList = Speech.getAll();
+  const selectedKey = st.settings.voiceURI || "";
+  const disabledSelect = !sel.supported || voiceList.length === 0;
+
+  const groups = [
+    { label: "Rumänisch", items: voiceList.filter((v) => v.isRo) },
+    { label: "Ähnliche Sprachen (Ersatz)", items: voiceList.filter((v) => !v.isRo && isFallbackLang(v.lang)) },
+    { label: "Andere Stimmen", items: voiceList.filter((v) => !v.isRo && !isFallbackLang(v.lang)) }
+  ];
+  let voiceOptions = `<option value="">Automatisch (empfohlen)</option>`;
+  groups.forEach((g) => {
+    if (!g.items.length) return;
+    const items = g.items.slice().sort((a, b) => a.name.localeCompare(b.name));
+    voiceOptions += `<optgroup label="${g.label}">` + items.map((v) => `<option value="${esc(v.key)}"${v.key === selectedKey ? " selected" : ""}>${esc(v.name)} (${esc(v.lang || "ohne Sprache")})</option>`).join("") + `</optgroup>`;
+  });
+
+  const selClass = !sel.supported ? "warn" : sel.isRomanian ? "ok" : "warn";
+  const selIcon = !sel.supported ? "🔇" : sel.isRomanian ? "✅" : "ℹ️";
+  const normalRate = Number(st.settings.normalRate);
+  const slowRate = Number(st.settings.slowRate);
+  const soundOn = st.settings.sound ? "true" : "false";
+
+  const recText = Rec.isSupported()
+    ? "Vorhanden. Chrome fragt beim ersten Start nach dem Mikrofon. Bei file:// oder offline kann die Erkennung blockiert sein – dann hilft die Selbst-Bewertung."
+    : "Nicht verfügbar. Die App wechselt automatisch zur Selbst-Bewertung. Alles bleibt nutzbar.";
+  const speechText = sel.supported
+    ? sel.note
+    : "Nicht verfügbar. Die Hör-Knöpfe sind aus; Lesen, Nachsprechen mit Selbst-Bewertung und alle Lernmodi funktionieren weiter.";
+  const storageText = Store.storageOk
+    ? "Verfügbar. Dein Fortschritt bleibt auf diesem Gerät und übersteht das Neuladen."
+    : "Nicht verfügbar (zum Beispiel im privaten Modus). Dein Fortschritt gilt nur für diese Sitzung.";
+
+  return `<div class="page-settings">
+    <div class="page-head page-head--wide"><p class="eyebrow">Einstellungen</p><h1>Mach es dir passend</h1><p class="lead">Stimme, Tempo und Feedback stellst du hier ein. Alles wird nur auf diesem Gerät gespeichert.</p></div>
+    <div class="settings-layout">
+      <div class="card settings-card">
+        <div class="setting-row">
+          <label class="setting-label" for="voice-select">Stimme</label>
+          <div class="setting-hint">Automatisch nimmt zuerst eine rumänische Stimme. Gibt es keine, nutzt die App eine ähnliche Ersatzstimme und sagt es dir ehrlich.</div>
+          <select id="voice-select" class="select" ${disabledSelect ? "disabled" : ""}>${voiceOptions}</select>
+          <div class="notice notice--${selClass}" role="status"><span aria-hidden="true">${selIcon}</span><span>${esc(speechText)}</span></div>
+          ${voiceList.length === 0 && sel.supported ? `<div class="setting-hint">Dein Browser hat noch keine Stimmen gemeldet. Lade die Seite bei Bedarf neu oder prüfe die Sprachausgabe in den Systemeinstellungen.</div>` : ""}
+        </div>
+        <div class="setting-row">
+          <div class="range-head"><label class="setting-label" for="normal-rate">Normales Tempo</label><span class="range-val" id="normal-rate-val">${formatRate(normalRate)}</span></div>
+          <div class="setting-hint">Für „Anhören“ und die Challenge.</div>
+          <input type="range" id="normal-rate" min="0.70" max="1.20" step="0.05" value="${normalRate.toFixed(2)}" aria-valuetext="${formatRate(normalRate)}">
+        </div>
+        <div class="setting-row">
+          <div class="range-head"><label class="setting-label" for="slow-rate">Langsames Tempo</label><span class="range-val" id="slow-rate-val">${formatRate(slowRate)}</span></div>
+          <div class="setting-hint">Für „Langsam“ – etwa 0,75× ist ein gutes Nachsprech-Tempo.</div>
+          <input type="range" id="slow-rate" min="0.55" max="0.90" step="0.05" value="${slowRate.toFixed(2)}" aria-valuetext="${formatRate(slowRate)}">
+        </div>
+        <div class="setting-row setting-row--inline">
+          <div><div class="setting-label" id="sound-label">Sound & Feedback</div><div class="setting-hint">Kurze Töne und Vibration bei Ergebnissen. Die Sprachausgabe bleibt davon unberührt.</div></div>
+          <button type="button" class="switch" id="sound-switch" role="switch" aria-checked="${soundOn}" aria-labelledby="sound-label" data-action="toggle-sound"></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">Fortschritt zurücksetzen</div>
+          <div class="setting-hint">Löscht XP, Stufen, Streak, Kartenfortschritt und Rekorde. Deine Einstellungen für Stimme, Tempo und Sound bleiben erhalten.</div>
+          <button type="button" class="btn btn--danger" data-action="reset-open" style="margin-top:4px">Fortschritt zurücksetzen</button>
+        </div>
+      </div>
+      <aside class="card" aria-labelledby="support-title">
+        <div class="section-head section-head--flush"><h2 id="support-title">Browser-Unterstützung</h2></div>
+        <div class="support-list">
+          ${supportItemHtml(selClass === "ok" && sel.supported ? "ok" : sel.supported ? "warn" : "bad", "Sprachausgabe", speechText)}
+          ${supportItemHtml(Rec.isSupported() ? "ok" : "warn", "Spracherkennung (Mikrofon)", recText)}
+          ${supportItemHtml(Store.storageOk ? "ok" : "bad", "Speicher (localStorage)", storageText)}
+        </div>
+        <p class="about-note">Die App läuft komplett offline und lädt nichts aus dem Internet. Die Sprachausgabe hängt von den Stimmen deines Geräts ab. Die Spracherkennung von Chrome nutzt meist einen Online-Dienst und braucht oft eine sichere Verbindung (HTTPS oder localhost). Bei file:// kann sie blockiert sein – die App fängt das mit der Selbst-Bewertung auf.</p>
+      </aside>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   NAVIGATION, RENDERN, LERNLOGIK
+   ============================================================ */
+function scrollTop() {
+  try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
+}
+function resetTransient() {
+  Rec.abort();
+  if (app.challenge && app.challenge.timerId) {
+    window.clearInterval(app.challenge.timerId);
+    app.challenge.timerId = null;
+  }
+  app.flash = null;
+  app.quiz = null;
+  app.builder = null;
+  app.challenge = null;
+}
+function navigate(tab) {
+  const valid = TABS.some((t) => t.id === tab) ? tab : "lernen";
+  resetTransient();
+  app.route = { tab: valid, view: "tab", lessonId: null };
+  render();
+  scrollTop();
+}
+function openLesson(lessonId) {
+  const lesson = getLesson(lessonId);
+  if (!lesson) { navigate("lernen"); return; }
+  resetTransient();
+  app.route = { tab: "lernen", view: "lesson", lessonId: lesson.id };
+  render();
+  scrollTop();
+}
+
+function updateHud() {
+  const hud = document.getElementById("hud");
+  if (!hud) return;
+  const st = Store.state;
+  const stage = Store.currentStage();
+  hud.innerHTML = `<span class="hud-pill" title="Tages-Streak" aria-label="Tages-Streak: ${st.streak} ${st.streak === 1 ? "Tag" : "Tage"}">🔥 <b>${st.streak}</b> ${st.streak === 1 ? "Tag" : "Tage"}</span>
+    <span class="hud-pill" title="Deine Stufe" aria-label="Stufe ${stage.n} von 5: ${esc(stage.title)}">🏅 Stufe <b>${stage.n}</b></span>
+    <span class="hud-pill" title="XP gesamt" aria-label="${st.xp} XP">⭐ <b>${st.xp}</b> XP</span>`;
+}
+
+function renderTabs() {
+  const nav = document.getElementById("tabbar");
+  if (!nav) return;
+  nav.innerHTML = TABS.map((t) => {
+    const active = app.route.tab === t.id;
+    return `<button type="button" class="tab${active ? " is-active" : ""}" data-action="tab" data-tab="${t.id}"${active ? ' aria-current="page"' : ""}><span class="tab-icon" aria-hidden="true">${t.icon}</span><span>${t.label}</span></button>`;
+  }).join("");
+}
+
+function updateTabTitle() {
+  let label = "Lernen";
+  const tab = TABS.find((t) => t.id === app.route.tab);
+  if (tab) label = tab.label;
+  let extra = "";
+  if (app.route.view === "lesson") {
+    const l = getLesson(app.route.lessonId);
+    extra = l ? " · " + l.shortTitle : "";
+  } else if (app.route.view === "flash") extra = " · Lernkarten";
+  else if (app.route.view === "quiz") extra = " · Quiz";
+  else if (app.route.view === "builder") extra = " · Satzbau";
+  else if (app.route.view === "play") extra = " · Sprech-Challenge";
+  document.title = label + extra + " · Română pentru Ron";
+}
+
+function render() {
+  const main = document.getElementById("main");
+  if (!main) return;
+  updateHud();
+  renderTabs();
+  let html = "";
+  if (app.route.view === "lesson") html = viewLesson();
+  else if (app.route.view === "flash") html = viewFlash();
+  else if (app.route.view === "quiz") html = viewQuiz();
+  else if (app.route.view === "builder") html = viewBuilder();
+  else if (app.route.view === "play") html = viewChallenge();
+  else {
+    if (app.route.tab === "challenge") html = viewChallengeIntro();
+    else if (app.route.tab === "grammatik") html = viewGrammar();
+    else if (app.route.tab === "fortschritt") html = viewProgress();
+    else if (app.route.tab === "einstellungen") html = viewSettings();
+    else html = viewLearn();
+  }
+  main.innerHTML = `<div class="view">${html}</div>`;
+  main.dataset.view = app.route.view === "tab" ? app.route.tab : app.route.view;
+  refreshVoiceNotes();
+  updateTabTitle();
+}
+
+/* ---------- Lernkarten ---------- */
+function startFlash(lessonId, opts) {
+  const options = opts || {};
+  const lesson = getLesson(lessonId);
+  if (!lesson) return;
+  resetTransient();
+  let startIndex = 0;
+  if (!options.fromStart) {
+    const firstUnseen = lesson.entries.findIndex((e) => !Store.getCard(e.id).seen);
+    if (firstUnseen >= 0) {
+      startIndex = firstUnseen;
+    } else {
+      /* Alle Karten gesehen: bei der ersten noch nicht sicheren Karte weitermachen. */
+      const firstNotSecure = lesson.entries.findIndex((e) => Store.getCard(e.id).bestStars < 3);
+      startIndex = firstNotSecure >= 0 ? firstNotSecure : 0;
+    }
+  }
+  app.flash = {
+    lessonId: lesson.id,
+    index: startIndex,
+    xpEarned: 0,
+    listening: false,
+    interim: "",
+    result: null,
+    selfMode: !Rec.isSupported(),
+    error: Rec.isSupported() ? null : "unsupported",
+    finished: false
+  };
+  Store.markSeen(lesson.entries[startIndex].id);
+  app.route = { tab: "lernen", view: "flash", lessonId: lesson.id };
+  render();
+  scrollTop();
+}
+
+function finishFlashSession() {
+  const f = app.flash;
+  if (!f) return;
+  Rec.abort();
+  f.finished = true;
+  f.listening = false;
+  f.index = getLesson(f.lessonId).entries.length;
+  Store.recordLessonRound(f.lessonId);
+  updateHud();
+  render();
+  scrollTop();
+}
+
+function flashNext() {
+  const f = app.flash;
+  if (!f || f.finished || f.listening) return;
+  const lesson = getLesson(f.lessonId);
+  if (!lesson) return;
+  if (f.index + 1 >= lesson.entries.length) { finishFlashSession(); return; }
+  f.index += 1;
+  f.result = null;
+  f.interim = "";
+  f.listening = false;
+  f.selfMode = !Rec.isSupported();
+  f.error = Rec.isSupported() ? null : "unsupported";
+  Store.markSeen(lesson.entries[f.index].id);
+  updateHud();
+  render();
+  scrollTop();
+}
+
+function startFlashRecognition() {
+  const f = app.flash;
+  if (!f || f.finished || f.listening || f.result) return;
+  if (!Rec.isSupported()) {
+    f.selfMode = true;
+    f.error = "unsupported";
+    render();
+    return;
+  }
+  f.selfMode = false;
+  f.error = null;
+  f.interim = "";
+  f.listening = true;
+  render();
+  const ref = f;
+  Rec.start({
+    onInterim: (text) => {
+      if (app.flash !== ref || !f.listening) return;
+      f.interim = text;
+      const node = document.querySelector("[data-live-heard]");
+      if (node) node.textContent = text || "…";
+    },
+    onFinal: (alts) => {
+      if (app.flash !== ref) return;
+      f.listening = false;
+      finalizeFlashSpeech(alts);
+    },
+    onError: (code) => {
+      if (app.flash !== ref) return;
+      f.listening = false;
+      f.selfMode = true;
+      f.error = code;
+      render();
+    }
+  });
+}
+
+function finalizeFlashSpeech(alts) {
+  const f = app.flash;
+  if (!f || f.result) return;
+  const lesson = getLesson(f.lessonId);
+  const entry = lesson ? lesson.entries[f.index] : null;
+  if (!entry) return;
+  const candidates = (alts || []).map((t) => String(t || "").trim()).filter(Boolean);
+  if (!candidates.length) {
+    f.selfMode = true;
+    f.error = "no-result";
+    render();
+    return;
+  }
+  let best = null;
+  candidates.forEach((text) => {
+    const ev = evaluateSpeech(entry.ro, text);
+    if (!best || ev.score > best.ev.score) best = { heard: text, ev };
+  });
+  const ev = best.ev;
+  const xp = XP_BY_STARS[ev.stars] || 0;
+  const tone = ev.stars >= 4 ? "great" : ev.stars >= 3 ? "ok" : "low";
+  Store.recordCardAttempt(entry.id, ev.stars);
+  if (xp > 0) Store.addXp(xp);
+  f.xpEarned += xp;
+  f.result = { source: "mic", heard: best.heard, score: ev.score, stars: ev.stars, feedback: ev.feedback, words: ev.words, xp, tone };
+  f.interim = "";
+  f.selfMode = false;
+  f.error = null;
+  f.listening = false;
+  Sound.forTone(tone);
+  updateHud();
+  render();
+}
+
+function handleFlashSelf(level) {
+  const f = app.flash;
+  if (!f || f.result) return;
+  const conf = SELF_LEVELS[level];
+  if (!conf) return;
+  const lesson = getLesson(f.lessonId);
+  const entry = lesson ? lesson.entries[f.index] : null;
+  if (!entry) return;
+  Store.recordCardAttempt(entry.id, conf.stars);
+  if (conf.xp > 0) Store.addXp(conf.xp);
+  f.xpEarned += conf.xp;
+  f.result = { source: "self", selfLabel: conf.label, stars: conf.stars, feedback: conf.feedback, xp: conf.tone === "low" ? 0 : conf.xp, tone: conf.tone };
+  f.selfMode = false;
+  f.error = null;
+  f.interim = "";
+  Sound.forTone(conf.tone);
+  updateHud();
+  render();
+}
+
+function flashRetry() {
+  const f = app.flash;
+  if (!f) return;
+  f.result = null;
+  f.interim = "";
+  f.listening = false;
+  if (Rec.isSupported()) {
+    f.selfMode = false;
+    f.error = null;
+    startFlashRecognition();
+  } else {
+    f.selfMode = true;
+    f.error = "unsupported";
+    render();
+  }
+}
+
+/* ---------- Quiz ---------- */
+function makeQuizQuestions(lesson) {
+  const picked = shuffle(lesson.entries).slice(0, Math.min(QUIZ_LENGTH, lesson.entries.length));
+  const baseTypes = picked.map((_, i) => (i % 2 === 0 ? "de" : "audio"));
+  const types = Speech.supported() ? shuffle(baseTypes) : picked.map(() => "de");
+  return picked.map((entry, i) => {
+    const others = shuffle(lesson.entries.filter((e) => e.id !== entry.id)).slice(0, 3);
+    return {
+      entryId: entry.id,
+      type: types[i] || "de",
+      options: shuffle([entry.id].concat(others.map((e) => e.id)))
+    };
+  });
+}
+
+function startQuiz(lessonId) {
+  const lesson = getLesson(lessonId);
+  if (!lesson) return;
+  resetTransient();
+  app.quiz = {
+    lessonId: lesson.id,
+    questions: makeQuizQuestions(lesson),
+    index: 0,
+    correct: 0,
+    xp: 0,
+    answered: false,
+    selected: null,
+    wasCorrect: false,
+    finished: false
+  };
+  app.route = { tab: "lernen", view: "quiz", lessonId: lesson.id };
+  render();
+  scrollTop();
+}
+
+function handleQuizAnswer(idx) {
+  const q = app.quiz;
+  if (!q || q.finished || q.answered) return;
+  const question = q.questions[q.index];
+  if (!question || !Number.isInteger(idx) || idx < 0 || idx >= question.options.length) return;
+  const correct = question.options[idx] === question.entryId;
+  q.answered = true;
+  q.selected = idx;
+  q.wasCorrect = correct;
+  Store.markSeen(question.entryId);
+  Store.recordQuizAnswer(correct);
+  if (correct) {
+    Store.addXp(XP_QUIZ_CORRECT);
+    q.correct += 1;
+    q.xp += XP_QUIZ_CORRECT;
+  }
+  Sound.forTone(correct ? "ok" : "low");
+  updateHud();
+  render();
+}
+
+function quizNext() {
+  const q = app.quiz;
+  if (!q || q.finished || !q.answered) return;
+  if (q.index + 1 >= q.questions.length) {
+    q.finished = true;
+    Store.recordLessonQuiz(q.lessonId, q.correct, q.questions.length);
+    updateHud();
+    render();
+    scrollTop();
+    return;
+  }
+  q.index += 1;
+  q.answered = false;
+  q.selected = null;
+  q.wasCorrect = false;
+  render();
+  scrollTop();
+}
+
+/* ---------- Satzbau ---------- */
+function builderTokens(text) {
+  return String(text || "").replace(/[.,!?;:…„“"()]/g, " ").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+}
+function makeBuilderBank(entry) {
+  const raw = builderTokens(entry.ro);
+  const objs = raw.map((text, i) => ({ key: "k" + i, text, orig: i }));
+  let bank = shuffle(objs);
+  if (bank.length > 1 && bank.every((t, i) => t.orig === i)) bank = bank.slice(1).concat(bank.slice(0, 1));
+  return bank;
+}
+function resetBuilderRound(index) {
+  const b = app.builder;
+  const round = b.rounds[index];
+  b.bank = round.bank.map((t) => ({ key: t.key, text: t.text, orig: t.orig }));
+  b.answer = [];
+  b.answered = false;
+  b.attempts = 0;
+  b.shake = false;
+  b.feedback = "";
+  b.lastXp = 0;
+}
+function startBuilder(lessonId) {
+  const lesson = getLesson(lessonId);
+  if (!lesson) return;
+  const pool = lesson.entries.filter((e) => {
+    const n = builderTokens(e.ro).length;
+    return n >= 2 && n <= 7;
+  });
+  if (!pool.length) return;
+  resetTransient();
+  const picked = shuffle(pool).slice(0, Math.min(BUILDER_ROUNDS, pool.length));
+  app.builder = {
+    lessonId: lesson.id,
+    rounds: picked.map((entry) => ({ entryId: entry.id, bank: makeBuilderBank(entry) })),
+    index: 0,
+    solvedCount: 0,
+    xpEarned: 0,
+    attemptsTotal: 0,
+    bank: [],
+    answer: [],
+    answered: false,
+    attempts: 0,
+    lastXp: 0,
+    shake: false,
+    feedback: "",
+    finished: false
+  };
+  resetBuilderRound(0);
+  app.route = { tab: "lernen", view: "builder", lessonId: lesson.id };
+  render();
+  scrollTop();
+}
+
+function builderTapToken(key) {
+  const b = app.builder;
+  if (!b || b.answered) return;
+  const idx = b.bank.findIndex((t) => t.key === key);
+  if (idx < 0) return;
+  b.answer.push(b.bank.splice(idx, 1)[0]);
+  b.shake = false;
+  b.feedback = "";
+  render();
+}
+function builderRemoveToken(key) {
+  const b = app.builder;
+  if (!b || b.answered) return;
+  const idx = b.answer.findIndex((t) => t.key === key);
+  if (idx < 0) return;
+  b.bank.push(b.answer.splice(idx, 1)[0]);
+  b.bank.sort((a, c) => a.orig - c.orig);
+  b.shake = false;
+  b.feedback = "";
+  render();
+}
+function builderClear() {
+  const b = app.builder;
+  if (!b || b.answered) return;
+  b.bank = b.bank.concat(b.answer).sort((a, c) => a.orig - c.orig);
+  b.answer = [];
+  b.shake = false;
+  b.feedback = "";
+  render();
+}
+function builderCheck() {
+  const b = app.builder;
+  if (!b || b.answered || b.bank.length > 0) return;
+  const round = b.rounds[b.index];
+  const entry = round ? ENTRY_BY_ID[round.entryId] : null;
+  if (!entry) return;
+  const answerText = b.answer.map((t) => t.text).join(" ");
+  b.attemptsTotal += 1;
+  if (normalizePhrase(answerText) === normalizePhrase(entry.ro)) {
+    const firstTry = b.attempts === 0;
+    const xp = firstTry ? XP_BUILDER_FIRST : XP_BUILDER_LATER;
+    b.answered = true;
+    b.lastXp = xp;
+    b.solvedCount += 1;
+    b.xpEarned += xp;
+    b.shake = false;
+    b.feedback = "";
+    Store.markSeen(entry.id);
+    Store.recordBuilderAttempt(true);
+    Store.addXp(xp);
+    Sound.forTone("great");
+    updateHud();
+    render();
+  } else {
+    b.attempts += 1;
+    b.shake = true;
+    b.feedback = "Noch nicht ganz. Tippe oben auf einen Baustein, um ihn zurückzulegen, und probier die Reihenfolge noch einmal.";
+    Store.recordBuilderAttempt(false);
+    Sound.forTone("low");
+    updateHud();
+    render();
+  }
+}
+function builderNext() {
+  const b = app.builder;
+  if (!b || b.finished || !b.answered) return;
+  if (b.index + 1 >= b.rounds.length) {
+    b.finished = true;
+    Store.recordLessonBuilder(b.lessonId, b.solvedCount);
+    updateHud();
+    render();
+    scrollTop();
+    return;
+  }
+  b.index += 1;
+  resetBuilderRound(b.index);
+  render();
+  scrollTop();
+}
+
+/* ---------- Sprech-Challenge ---------- */
+function syncChallengeTimer() {
+  const c = app.challenge;
+  if (!c) return;
+  const box = document.querySelector("[data-timer-box]");
+  const timer = document.querySelector("[data-timer]");
+  const fill = document.querySelector("[data-timer-fill]");
+  const bar = document.querySelector("[data-timer-bar]");
+  const urgent = c.secondsLeft <= 10;
+  if (timer) timer.textContent = c.secondsLeft + " s";
+  if (fill) fill.style.width = Math.max(0, Math.min(100, (c.secondsLeft / CHALLENGE_SECONDS) * 100)) + "%";
+  if (box) box.classList.toggle("hud-box--urgent", urgent);
+  if (bar) {
+    bar.classList.toggle("bar--urgent", urgent);
+    bar.setAttribute("aria-valuenow", String(c.secondsLeft));
+  }
+}
+function tickChallenge() {
+  const c = app.challenge;
+  if (!c || c.finished || !c.timerId) return;
+  const remaining = Math.max(0, Math.ceil((c.endAt - Date.now()) / 1000));
+  if (remaining !== c.secondsLeft) {
+    c.secondsLeft = remaining;
+    syncChallengeTimer();
+  }
+  if (remaining <= 0) finishChallenge("time");
+}
+function startChallenge() {
+  resetTransient();
+  const picks = shuffle(ALL_ENTRIES).slice(0, Math.min(CHALLENGE_PICKS, ALL_ENTRIES.length));
+  if (!picks.length) return;
+  app.challenge = {
+    items: picks,
+    index: 0,
+    score: 0,
+    series: 0,
+    bestSeries: 0,
+    doneCount: 0,
+    successCount: 0,
+    secondsLeft: CHALLENGE_SECONDS,
+    endAt: Date.now() + CHALLENGE_SECONDS * 1000,
+    timerId: null,
+    finished: false,
+    roundResult: null,
+    listening: false,
+    interim: "",
+    result: null,
+    selfMode: !Rec.isSupported(),
+    error: Rec.isSupported() ? null : "unsupported"
+  };
+  app.route = { tab: "challenge", view: "play", lessonId: null };
+  render();
+  scrollTop();
+  app.challenge.timerId = window.setInterval(tickChallenge, 250);
+  Speech.speak(picks[0].ro, false);
+}
+
+function finishChallenge(reason) {
+  const c = app.challenge;
+  if (!c || c.finished) return;
+  c.finished = true;
+  c.listening = false;
+  if (c.timerId) {
+    window.clearInterval(c.timerId);
+    c.timerId = null;
+  }
+  Rec.abort();
+  const record = Store.recordChallenge(c.score, c.bestSeries);
+  let xp = 0;
+  if (c.score > 0) xp = Store.addXp(c.score);
+  c.roundResult = {
+    score: c.score,
+    xp,
+    done: c.doneCount,
+    total: c.items.length,
+    bestSeries: c.bestSeries,
+    successCount: c.successCount,
+    newRecord: record.newRecord,
+    prevBest: record.prevBest,
+    reason: reason || "complete"
+  };
+  updateHud();
+  render();
+  scrollTop();
+}
+
+function startChallengeRecognition() {
+  const c = app.challenge;
+  if (!c || c.finished || c.listening || c.result) return;
+  if (!Rec.isSupported()) {
+    c.selfMode = true;
+    c.error = "unsupported";
+    render();
+    return;
+  }
+  c.selfMode = false;
+  c.error = null;
+  c.interim = "";
+  c.listening = true;
+  render();
+  const ref = c;
+  Rec.start({
+    onInterim: (text) => {
+      if (app.challenge !== ref || !c.listening) return;
+      c.interim = text;
+      const node = document.querySelector("[data-live-heard]");
+      if (node) node.textContent = text || "…";
+    },
+    onFinal: (alts) => {
+      if (app.challenge !== ref) return;
+      c.listening = false;
+      finalizeChallengeSpeech(alts);
+    },
+    onError: (code) => {
+      if (app.challenge !== ref) return;
+      c.listening = false;
+      c.selfMode = true;
+      c.error = code;
+      render();
+    }
+  });
+}
+
+function resolveChallengeAttempt(info) {
+  const c = app.challenge;
+  if (!c || c.finished || c.result) return;
+  let bonus = 0;
+  let points = 0;
+  let seriesAfter = 0;
+  if (info.base > 0) {
+    seriesAfter = c.series + 1;
+    bonus = Math.min(seriesAfter - 1, CHALLENGE_BONUS_MAX);
+    points = info.base + bonus;
+    c.series = seriesAfter;
+    c.successCount += 1;
+  } else {
+    c.series = 0;
+  }
+  c.score += points;
+  c.doneCount += 1;
+  c.bestSeries = Math.max(c.bestSeries, c.series);
+  const tone = info.stars >= 4 ? "great" : (info.stars >= 2 ? "ok" : "low");
+  c.result = {
+    source: info.source,
+    base: info.base,
+    bonus,
+    points,
+    series: seriesAfter,
+    tone,
+    score: info.score,
+    stars: info.stars,
+    heard: info.heard,
+    words: info.words,
+    selfLabel: info.selfLabel,
+    feedback: info.feedback
+  };
+  Sound.forTone(tone);
+  updateHud();
+  render();
+}
+
+function finalizeChallengeSpeech(alts) {
+  const c = app.challenge;
+  if (!c || c.finished || c.result) return;
+  const entry = c.items[c.index];
+  if (!entry) return;
+  const candidates = (alts || []).map((t) => String(t || "").trim()).filter(Boolean);
+  if (!candidates.length) {
+    c.selfMode = true;
+    c.error = "no-result";
+    render();
+    return;
+  }
+  let best = null;
+  candidates.forEach((text) => {
+    const ev = evaluateSpeech(entry.ro, text);
+    if (!best || ev.score > best.ev.score) best = { heard: text, ev };
+  });
+  const ev = best.ev;
+  Store.recordCardAttempt(entry.id, ev.stars);
+  resolveChallengeAttempt({
+    source: "mic",
+    base: CHALLENGE_POINTS[ev.stars] || 0,
+    stars: ev.stars,
+    score: ev.score,
+    heard: best.heard,
+    words: ev.words,
+    feedback: ev.feedback
+  });
+}
+
+function handleChallengeSelf(level) {
+  const c = app.challenge;
+  if (!c || c.finished || c.result) return;
+  const conf = SELF_LEVELS[level];
+  if (!conf) return;
+  const entry = c.items[c.index];
+  if (!entry) return;
+  Store.recordCardAttempt(entry.id, conf.stars);
+  const base = level === "good" ? 8 : level === "ok" ? 5 : 0;
+  resolveChallengeAttempt({
+    source: "self",
+    base,
+    stars: conf.stars,
+    selfLabel: conf.label,
+    feedback: conf.feedback
+  });
+}
+
+function challengeNext() {
+  const c = app.challenge;
+  if (!c || c.finished || !c.result) return;
+  if (c.index + 1 >= c.items.length) { finishChallenge("complete"); return; }
+  if (c.secondsLeft <= 0) { finishChallenge("time"); return; }
+  c.index += 1;
+  c.result = null;
+  c.listening = false;
+  c.interim = "";
+  c.selfMode = !Rec.isSupported();
+  c.error = Rec.isSupported() ? null : "unsupported";
+  render();
+  scrollTop();
+  Speech.speak(c.items[c.index].ro, false);
+}
+
+/* ============================================================
+   MODAL, EINSTELLUNGEN, EVENTS
+   ============================================================ */
+function openResetModal(trigger) {
+  modalState.open = true;
+  modalState.lastFocus = trigger || document.activeElement;
+  const root = document.getElementById("modal-root");
+  if (!root) return;
+  root.innerHTML = `<div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-title" aria-describedby="reset-desc">
+      <h2 id="reset-title">Fortschritt wirklich zurücksetzen?</h2>
+      <p id="reset-desc">Dann werden XP, Stufe, Tages-Streak, Kartenfortschritt, Quiz- und Challenge-Rekorde gelöscht. Deine Einstellungen für Stimme, Tempo und Sound bleiben erhalten.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn--ghost" id="modal-cancel-btn" data-action="modal-cancel">Abbrechen</button>
+        <button type="button" class="btn btn--danger" id="modal-confirm-btn" data-action="modal-confirm">Ja, Fortschritt zurücksetzen</button>
+      </div>
+    </div>
+  </div>`;
+  const cancel = document.getElementById("modal-cancel-btn");
+  if (cancel) cancel.focus();
+}
+
+function closeModal() {
+  if (!modalState.open) return;
+  modalState.open = false;
+  const root = document.getElementById("modal-root");
+  if (root) root.innerHTML = "";
+  const last = modalState.lastFocus;
+  modalState.lastFocus = null;
+  if (last && typeof last.focus === "function" && document.body.contains(last)) {
+    try { last.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+  }
+}
+
+function confirmReset() {
+  closeModal();
+  if (app.challenge && app.challenge.timerId) window.clearInterval(app.challenge.timerId);
+  Rec.abort();
+  app.flash = null;
+  app.quiz = null;
+  app.builder = null;
+  app.challenge = null;
+  Store.resetProgress();
+  updateHud();
+  render();
+  toast("Fortschritt zurückgesetzt. Du startest frisch – viel Spaß!");
+}
+
+function handleVoiceChange(value) {
+  const y = window.scrollY;
+  Store.setSetting("voiceURI", value);
+  render();
+  try { window.scrollTo(0, y); } catch (err) { /* ignore */ }
+  const sel = document.getElementById("voice-select");
+  if (sel) {
+    try { sel.focus({ preventScroll: true }); } catch (err) { sel.focus(); }
+  }
+}
+
+function handleTempoInput(target) {
+  if (target.id === "normal-rate") {
+    const v = Math.round(clampNumber(target.value, 0.7, 1.2, 0.95) * 100) / 100;
+    Store.setSetting("normalRate", v);
+    const label = document.getElementById("normal-rate-val");
+    if (label) label.textContent = formatRate(v);
+    target.setAttribute("aria-valuetext", formatRate(v));
+  } else if (target.id === "slow-rate") {
+    const v = Math.round(clampNumber(target.value, 0.55, 0.9, 0.75) * 100) / 100;
+    Store.setSetting("slowRate", v);
+    const label = document.getElementById("slow-rate-val");
+    if (label) label.textContent = formatRate(v);
+    target.setAttribute("aria-valuetext", formatRate(v));
+  }
+}
+
+function handleDocumentClick(e) {
+  const target = e.target && e.target.closest ? e.target.closest("[data-action]") : null;
+  if (!target) return;
+  const action = target.dataset.action;
+  Sound.unlock();
+
+  if (action === "speak") {
+    Speech.speak(target.dataset.text || "", target.dataset.slow === "1");
+    return;
+  }
+  switch (action) {
+    case "tab": {
+      const tab = target.dataset.tab;
+      if (tab === "challenge" && app.route.tab === "challenge" && app.route.view === "play" && app.challenge && !app.challenge.finished) break;
+      navigate(tab);
+      break;
+    }
+    case "open-lesson": openLesson(target.dataset.lesson); break;
+    case "continue": startFlash(target.dataset.lesson); break;
+    case "open-mode": {
+      const lessonId = app.route.lessonId;
+      const mode = target.dataset.mode;
+      if (mode === "flash") startFlash(lessonId);
+      else if (mode === "quiz") startQuiz(lessonId);
+      else if (mode === "builder") startBuilder(lessonId);
+      break;
+    }
+    case "back": {
+      const to = target.dataset.to;
+      if (to === "lesson") openLesson(app.route.lessonId);
+      else if (to === "challenge-home") navigate("challenge");
+      else navigate("lernen");
+      break;
+    }
+    case "toggle-guide": {
+      const y = window.scrollY;
+      app.guideOpen = !app.guideOpen;
+      render();
+      try { window.scrollTo(0, y); } catch (err) { /* ignore */ }
+      const btn = document.querySelector('[data-action="toggle-guide"]');
+      if (btn) { try { btn.focus({ preventScroll: true }); } catch (err) { btn.focus(); } }
+      break;
+    }
+    case "flash-next": flashNext(); break;
+    case "flash-mic":
+      if (app.flash) {
+        if (app.flash.listening) Rec.stop();
+        else startFlashRecognition();
+      }
+      break;
+    case "flash-retry": flashRetry(); break;
+    case "self-assess": handleFlashSelf(target.dataset.level); break;
+    case "flash-restart": startFlash(target.dataset.lesson, { fromStart: true }); break;
+    case "quiz-answer": handleQuizAnswer(Number(target.dataset.index)); break;
+    case "quiz-next": quizNext(); break;
+    case "quiz-restart": startQuiz(target.dataset.lesson); break;
+    case "builder-token": builderTapToken(target.dataset.key); break;
+    case "builder-remove": builderRemoveToken(target.dataset.key); break;
+    case "builder-clear": builderClear(); break;
+    case "builder-check": builderCheck(); break;
+    case "builder-next": builderNext(); break;
+    case "builder-restart": startBuilder(target.dataset.lesson); break;
+    case "challenge-start": startChallenge(); break;
+    case "challenge-end": finishChallenge("quit"); break;
+    case "challenge-mic":
+      if (app.challenge) {
+        if (app.challenge.listening) Rec.stop();
+        else startChallengeRecognition();
+      }
+      break;
+    case "challenge-self": handleChallengeSelf(target.dataset.level); break;
+    case "challenge-next": challengeNext(); break;
+    case "grammar-toggle": {
+      const id = target.dataset.section;
+      const y = window.scrollY;
+      if (app.grammarOpen.has(id)) app.grammarOpen.delete(id);
+      else app.grammarOpen.add(id);
+      render();
+      try { window.scrollTo(0, y); } catch (err) { /* ignore */ }
+      const btn = document.querySelector('[data-action="grammar-toggle"][data-section="' + id + '"]');
+      if (btn) { try { btn.focus({ preventScroll: true }); } catch (err) { btn.focus(); } }
+      break;
+    }
+    case "toggle-sound": {
+      const next = !Store.state.settings.sound;
+      Store.setSetting("sound", next);
+      target.setAttribute("aria-checked", next ? "true" : "false");
+      if (next) { Sound.unlock(); Sound.forTone("ok"); }
+      toast(next ? "Sound & Feedback sind an." : "Sound & Feedback sind aus.");
+      break;
+    }
+    case "reset-open": openResetModal(target); break;
+    case "modal-cancel": closeModal(); break;
+    case "modal-confirm": confirmReset(); break;
+    default: break;
+  }
+}
+
+function handleDocumentChange(e) {
+  const t = e.target;
+  if (!t) return;
+  if (t.id === "voice-select") handleVoiceChange(t.value);
+}
+function handleDocumentInput(e) {
+  const t = e.target;
+  if (!t) return;
+  if (t.id === "normal-rate" || t.id === "slow-rate") handleTempoInput(t);
+}
+function handleDocumentKeydown(e) {
+  if (!modalState.open) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeModal();
+    return;
+  }
+  if (e.key === "Tab") {
+    const root = document.getElementById("modal-root");
+    if (!root) return;
+    const focusables = Array.prototype.slice.call(root.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter((el) => !el.disabled);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+}
+
+function bindEvents() {
+  document.addEventListener("click", handleDocumentClick);
+  document.addEventListener("change", handleDocumentChange);
+  document.addEventListener("input", handleDocumentInput);
+  document.addEventListener("keydown", handleDocumentKeydown);
+  const modalRoot = document.getElementById("modal-root");
+  if (modalRoot) {
+    modalRoot.addEventListener("click", (e) => {
+      if (e.target && e.target.id === "modal-backdrop") closeModal();
+    });
+  }
+  document.addEventListener("pointerdown", () => { Sound.unlock(); }, { once: true, capture: true });
+}
+
+function boot() {
+  Store.init();
+  Speech.init();
+  bindEvents();
+  Speech.onChange(() => {
+    if (app.route.view === "tab" && app.route.tab === "einstellungen") {
+      const y = window.scrollY;
+      render();
+      try { window.scrollTo(0, y); } catch (err) { /* ignore */ }
+    } else {
+      refreshVoiceNotes();
+    }
+  });
+  app.route = { tab: "lernen", view: "tab", lessonId: null };
+  render();
+  if (Store.recovered) window.setTimeout(() => toast("Der gespeicherte Fortschritt war beschädigt. Wir starten frisch – kein Problem!"), 450);
+  if (!Store.storageOk) window.setTimeout(() => toast("Hinweis: Dein Browser speichert den Fortschritt nicht dauerhaft."), 650);
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+</script>
+</body>
+</html>
