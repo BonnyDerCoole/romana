@@ -661,6 +661,9 @@ main{display:block}
 .setting-row--inline{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
 .setting-label{display:block;font-size:15px;font-weight:850;line-height:1.35;letter-spacing:-.005em}
 .setting-hint{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:3px}
+.voice-help{padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.voice-help ul{margin:6px 0 0;padding-left:18px}
+.voice-help li{margin:3px 0}
 .select{
   width:100%;min-height:50px;padding:10px 38px 10px 12px;border-radius:14px;
   background-color:#111636;border:1px solid var(--line-strong);color:var(--text);
@@ -1455,6 +1458,10 @@ const Store = (() => {
    ============================================================ */
 const Speech = (() => {
   const FALLBACK_LANGS = ["it-IT", "it", "es-ES", "es", "pt-BR", "pt", "ca-ES", "ca", "fr-FR", "fr"];
+  const GOOD_NAME = /natural|neural/i;
+  const OK_NAME = /online|enhanced|premium|hd|wavenet|studio/i;
+  const BAD_NAME = /espeak|festival|pico|compact|robot/i;
+  const RO_NAMES = /andrei|emil|ioana|carmen|alexandra/i;
   let voices = [];
   let lastSig = "";
   let retryDone = false;
@@ -1468,6 +1475,32 @@ const Speech = (() => {
   }
   function isRo(v) {
     return !!v && normLang(v.lang).startsWith("ro");
+  }
+  function isGerman(v) {
+    return !!v && /^de(-|$)/.test(normLang(v.lang));
+  }
+  /* Gute Stimmen zuerst: natuerliche/neuronale Stimmen und Google-Stimmen
+     klingen deutlich besser als alte lokale Systemstimmen. */
+  function quality(v) {
+    const name = String((v && v.name) || "");
+    let score = 0;
+    if (GOOD_NAME.test(name)) score += 50;
+    else if (OK_NAME.test(name)) score += 35;
+    if (/google/i.test(name)) score += 30;
+    if (RO_NAMES.test(name)) score += 15;
+    if (v && v.localService === false) score += 15;
+    if (v && v["default"] === true) score += 5;
+    if (BAD_NAME.test(name)) score -= 40;
+    return score;
+  }
+  function pickBest(list, scoreFn) {
+    let best = null;
+    let bestScore = -Infinity;
+    list.forEach((v) => {
+      const q = scoreFn ? scoreFn(v) : quality(v);
+      if (q > bestScore) { best = v; bestScore = q; }
+    });
+    return best;
   }
   function keyOf(v) {
     return v && (v.voiceURI || v.name) ? String(v.voiceURI || v.name) : "";
@@ -1536,16 +1569,26 @@ const Speech = (() => {
     if (!chosen) {
       const roVoices = voices.filter(isRo);
       if (roVoices.length) {
-        chosen = roVoices.find((v) => normLang(v.lang) === "ro-ro") || roVoices.find((v) => normLang(v.lang) === "ro") || roVoices[0];
+        chosen = pickBest(roVoices, (v) => quality(v) + (normLang(v.lang) === "ro-ro" ? 12 : normLang(v.lang) === "ro" ? 8 : 0));
+      }
+    }
+    if (!chosen) {
+      /* Ohne rumaenische Stimme ist eine deutsche Stimme mit der Lesehilfe
+         meist klarer verstaendlich als eine fremdsprachige Stimme mit dem
+         rumaenischen Originaltext. */
+      const deVoices = voices.filter(isGerman);
+      if (deVoices.length) {
+        chosen = pickBest(deVoices, (v) => quality(v) + (normLang(v.lang) === "de-de" ? 8 : 0));
       }
     }
     if (!chosen) {
       for (let i = 0; i < FALLBACK_LANGS.length && !chosen; i += 1) {
         const code = FALLBACK_LANGS[i];
-        chosen = voices.find((v) => normLang(v.lang) === code || normLang(v.lang).startsWith(code + "-")) || null;
+        const list = voices.filter((v) => normLang(v.lang) === code || normLang(v.lang).startsWith(code + "-"));
+        if (list.length) chosen = pickBest(list);
       }
     }
-    if (!chosen) chosen = voices[0];
+    if (!chosen) chosen = pickBest(voices);
 
     s.voice = chosen;
     s.lang = chosen.lang || "ro-RO";
@@ -1553,13 +1596,19 @@ const Speech = (() => {
     s.isRomanian = isRo(chosen);
     s.explicit = explicit && !!wanted;
     s.manualMissing = !!wanted && !explicit;
+    s.useSay = !s.isRomanian && isGerman(chosen);
     const missingNote = s.manualMissing ? " Die gespeicherte Stimme wurde nicht gefunden – automatische Auswahl aktiv." : "";
+    const sayNote = "Ersatz: " + s.name + " (" + (s.lang || "ohne Sprachangabe") + ") liest die Lesehilfe „So sprichst du es“ vor. Die Aussprache ist angenähert, aber gut verständlich.";
 
     if (s.explicit) {
       if (s.isRomanian) {
         s.mode = "manual-ro";
         s.note = "Gewählte Stimme: " + s.name + " (" + s.lang + ").";
         s.warning = "";
+      } else if (s.useSay) {
+        s.mode = "manual-other";
+        s.note = "Gewählte Stimme: " + s.name + " (" + s.lang + ") – keine rumänische Stimme. Sie liest die Lesehilfe „So sprichst du es“ vor. Die Aussprache ist angenähert.";
+        s.warning = s.note;
       } else {
         s.mode = "manual-other";
         s.note = "Gewählte Stimme: " + s.name + " (" + s.lang + ") – keine rumänische Stimme. Die Aussprache weicht ab.";
@@ -1569,6 +1618,10 @@ const Speech = (() => {
       s.mode = "ro";
       s.note = "Rumänische Stimme: " + s.name + " (" + s.lang + ")." + missingNote;
       s.warning = "";
+    } else if (s.useSay) {
+      s.mode = "fallback-say";
+      s.note = "Keine rumänische Stimme gefunden. " + sayNote + missingNote;
+      s.warning = "Keine rumänische Stimme gefunden. " + sayNote + missingNote;
     } else {
       const similar = FALLBACK_LANGS.some((code) => normLang(s.lang) === code || normLang(s.lang).startsWith(code + "-"));
       s.mode = "fallback";
@@ -1583,13 +1636,24 @@ const Speech = (() => {
   function getWarning() {
     return computeSelection().warning || "";
   }
-  function speak(text, slow) {
+  function sayForSpeech(say) {
+    return String(say || "")
+      .toLowerCase()
+      .replace(/ș/g, "sch")
+      .replace(/ț/g, "z")
+      .replace(/[ûâ]/g, "ü")
+      .replace(/ă/g, "e")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function speak(text, slow, sayText) {
     if (!supported()) return false;
     const sel = computeSelection();
     const synth = window.speechSynthesis;
     try { if (typeof synth.cancel === "function") synth.cancel(); } catch (err) { /* ignore */ }
     try {
-      const utter = new window.SpeechSynthesisUtterance(String(text || ""));
+      const useSay = !!(sel.useSay && sayText);
+      const utter = new window.SpeechSynthesisUtterance(useSay ? sayForSpeech(sayText) : String(text || ""));
       utter.lang = sel.isRomanian ? "ro-RO" : (sel.lang || "ro-RO");
       if (sel.voice) utter.voice = sel.voice;
       const rate = slow ? Store.state.settings.slowRate : Store.state.settings.normalRate;
@@ -2050,6 +2114,9 @@ function challengeStars(score) {
 function isFallbackLang(lang) {
   return /^(it|es|pt|ca|fr)(-|$)/i.test(String(lang || ""));
 }
+function isGermanLang(lang) {
+  return /^de(-|$)/i.test(String(lang || ""));
+}
 function toast(message) {
   const el = document.getElementById("toast");
   if (!el) return;
@@ -2090,12 +2157,14 @@ function refreshVoiceNotes() {
   });
 }
 
-function listenButtons(text, opts) {
+function listenButtons(entry, opts) {
   const options = opts || {};
   const base = options.small ? "btn btn--small" : "btn";
   const disabled = Speech.supported() ? "" : " disabled";
-  return `<button type="button" class="${base} btn--gold" data-action="speak" data-slow="0" data-text="${esc(text)}"${disabled}>🔊 Anhören</button>` +
-    `<button type="button" class="${base} btn--ghost" data-action="speak" data-slow="1" data-text="${esc(text)}"${disabled}>🐢 Langsam</button>`;
+  const text = entry && entry.ro ? entry.ro : "";
+  const say = entry && entry.say ? entry.say : "";
+  return `<button type="button" class="${base} btn--gold" data-action="speak" data-slow="0" data-text="${esc(text)}" data-say="${esc(say)}"${disabled}>🔊 Anhören</button>` +
+    `<button type="button" class="${base} btn--ghost" data-action="speak" data-slow="1" data-text="${esc(text)}" data-say="${esc(say)}"${disabled}>🐢 Langsam</button>`;
 }
 
 function phraseLines(entry, opts) {
@@ -2115,7 +2184,7 @@ function soundCardHtml(soundTip) {
   return `<article class="sound-card">
     <div class="sound-head"><span class="sound-symbol">${esc(soundTip.sound)}</span><span class="sound-hint">${esc(soundTip.hint)}</span></div>
     ${phraseLines(soundTip.example, { compact: true, tip: true })}
-    <div class="row gap wrap">${listenButtons(soundTip.example.ro, { small: true })}</div>
+    <div class="row gap wrap">${listenButtons(soundTip.example, { small: true })}</div>
   </article>`;
 }
 
@@ -2256,7 +2325,7 @@ function viewLesson() {
         ${lesson.entries.map((e, i) => `<article class="phrase-item card" data-entry-id="${e.id}">
           <div class="phrase-item-head"><span class="num">${String(i + 1).padStart(2, "0")}</span><span class="phrase-status">${cardStatusHtml(e)}</span></div>
           ${phraseLines(e, { compact: true, tip: true })}
-          <div class="row gap wrap">${listenButtons(e.ro, { small: true })}</div>
+          <div class="row gap wrap">${listenButtons(e, { small: true })}</div>
         </article>`).join("")}
       </div>
     </section>
@@ -2395,7 +2464,7 @@ function viewFlash() {
         <span class="best-stars">${rec.bestStars > 0 ? "Bestwert " + starsHtml(rec.bestStars) : "Noch kein Bestwert"}</span>
       </div>
       ${phraseLines(entry, { hero: true, tip: true })}
-      <div class="audio-row">${listenButtons(entry.ro)}</div>
+      <div class="audio-row">${listenButtons(entry)}</div>
       ${voiceNoteHtml()}
       <div class="practice-zone" aria-live="polite">${flashPracticeHtml(entry)}</div>
     </article>
@@ -2462,7 +2531,7 @@ function viewQuiz() {
 
   const promptHtml = question.type === "audio"
     ? `<p class="eyebrow">Hörverstehen</p><h1 class="quiz-question">Was bedeutet das?</h1>
-       <div class="audio-row">${listenButtons(entry.ro)}</div>
+       <div class="audio-row">${listenButtons(entry)}</div>
        ${voiceNoteHtml()}
        <p class="quiz-hint">Hör zu und wähle die deutsche Bedeutung.</p>`
     : `<p class="eyebrow">Deutsch → Rumänisch</p><h1 class="quiz-question">Was heißt das auf Rumänisch?</h1>
@@ -2482,7 +2551,7 @@ function viewQuiz() {
       ${q.answered ? `<div class="reveal">
         <div class="feedback ${wasCorrect ? "good" : "bad"}" role="status"><span aria-hidden="true">${wasCorrect ? "✅" : "❌"}</span> ${wasCorrect ? "Richtig! +" + XP_QUIZ_CORRECT + " XP" : "Leider nicht. Richtig ist: „" + esc(entry.ro) + "“"}</div>
         ${phraseLines(entry, { tip: true })}
-        <div class="audio-row">${listenButtons(entry.ro)}</div>
+        <div class="audio-row">${listenButtons(entry)}</div>
         <button type="button" class="btn btn--gold btn--wide btn--xl" data-action="quiz-next">${isLast ? "Ergebnis ansehen" : "Weiter →"}</button>
       </div>` : ""}
     </article>
@@ -2534,7 +2603,7 @@ function viewBuilder() {
     <div class="feedback good" role="status">✅ Richtig gebaut! +${b.lastXp} XP</div>
     <div class="reveal">
       ${phraseLines(entry, { tip: true })}
-      <div class="audio-row">${listenButtons(entry.ro)}</div>
+      <div class="audio-row">${listenButtons(entry)}</div>
       <button type="button" class="btn btn--gold btn--wide btn--xl" data-action="builder-next">${isLast ? "Ergebnis ansehen" : "Weiter →"}</button>
     </div>`;
 
@@ -2687,7 +2756,7 @@ function viewChallenge() {
         <span class="best-stars">Aktuelle Serie: 🔥 ${c.series}</span>
       </div>
       ${phraseLines(entry, { hero: true, tip: true })}
-      <div class="audio-row">${listenButtons(entry.ro)}</div>
+      <div class="audio-row">${listenButtons(entry)}</div>
       ${voiceNoteHtml()}
       <div class="practice-zone" aria-live="polite">${challengePracticeHtml(entry)}</div>
     </article>
@@ -2703,7 +2772,7 @@ function viewGrammar() {
     const rules = sec.rules && sec.rules.length ? `<ul class="rule-list">${sec.rules.map((r) => `<li>${r}</li>`).join("")}</ul>` : "";
     const tables = sec.tables && sec.tables.length ? `<div class="conj-grid">${sec.tables.map((t) => `<div class="conj-card"><h3>${esc(t.title)}</h3><ul>${t.rows.map((row) => `<li><span lang="ro">${esc(row[0])}</span><span>${esc(row[1])}</span></li>`).join("")}</ul></div>`).join("")}</div>` : "";
     const sounds = sec.kind === "sounds" ? `<div class="sound-grid">${DATA.soundTips.map(soundCardHtml).join("")}</div><ul class="rule-list">${DATA.pronRules.map((r) => `<li>${r}</li>`).join("")}</ul>` : "";
-    const examples = sec.examples && sec.examples.length ? `<div class="grammar-examples"><h3 class="mini-head">Beispiele zum Anhören und Nachsprechen</h3>${sec.examples.map((ex) => `<article class="example card card--inset">${phraseLines(ex, { tip: true })}<div class="row gap wrap example-audio">${listenButtons(ex.ro, { small: true })}</div></article>`).join("")}</div>` : "";
+    const examples = sec.examples && sec.examples.length ? `<div class="grammar-examples"><h3 class="mini-head">Beispiele zum Anhören und Nachsprechen</h3>${sec.examples.map((ex) => `<article class="example card card--inset">${phraseLines(ex, { tip: true })}<div class="row gap wrap example-audio">${listenButtons(ex, { small: true })}</div></article>`).join("")}</div>` : "";
     return `<section class="acc card${open ? " is-open" : ""}">
       <h2 class="acc-h"><button type="button" class="acc-toggle" data-action="grammar-toggle" data-section="${sec.id}" aria-expanded="${open ? "true" : "false"}" aria-controls="acc-${sec.id}"><span class="acc-icon" aria-hidden="true">${sec.icon}</span><span class="acc-title">${esc(sec.title)}</span><span class="acc-chevron" aria-hidden="true">${open ? "▲" : "▼"}</span></button></h2>
       <div class="acc-body" id="acc-${sec.id}" ${open ? "" : "hidden"}>
@@ -2802,6 +2871,8 @@ function supportItemHtml(stateClass, title, text) {
   return `<div class="support-item"><span class="support-dot support-dot--${stateClass}" aria-hidden="true"></span><div><strong>${esc(title)}</strong><p>${esc(text)}</p></div></div>`;
 }
 
+const VOICE_TEST = { ro: "Bună! Ce faci? Îmi place mult de tine.", say: "BU-nă! tsche FACI? ûmi PLA-tsche mult de TI-ne." };
+
 function viewSettings() {
   const st = Store.state;
   const sel = Speech.getSelection();
@@ -2811,8 +2882,9 @@ function viewSettings() {
 
   const groups = [
     { label: "Rumänisch", items: voiceList.filter((v) => v.isRo) },
-    { label: "Ähnliche Sprachen (Ersatz)", items: voiceList.filter((v) => !v.isRo && isFallbackLang(v.lang)) },
-    { label: "Andere Stimmen", items: voiceList.filter((v) => !v.isRo && !isFallbackLang(v.lang)) }
+    { label: "Deutsch (liest die Lesehilfe)", items: voiceList.filter((v) => !v.isRo && isGermanLang(v.lang)) },
+    { label: "Ähnliche Sprachen (Ersatz)", items: voiceList.filter((v) => !v.isRo && !isGermanLang(v.lang) && isFallbackLang(v.lang)) },
+    { label: "Andere Stimmen", items: voiceList.filter((v) => !v.isRo && !isGermanLang(v.lang) && !isFallbackLang(v.lang)) }
   ];
   let voiceOptions = `<option value="">Automatisch (empfohlen)</option>`;
   groups.forEach((g) => {
@@ -2843,10 +2915,12 @@ function viewSettings() {
       <div class="card settings-card">
         <div class="setting-row">
           <label class="setting-label" for="voice-select">Stimme</label>
-          <div class="setting-hint">Automatisch nimmt zuerst eine rumänische Stimme. Gibt es keine, nutzt die App eine ähnliche Ersatzstimme und sagt es dir ehrlich.</div>
+          <div class="setting-hint">Automatisch nimmt zuerst die beste rumänische Stimme. Gibt es keine, liest eine deutsche Stimme die Lesehilfe „So sprichst du es“ vor. Sonst nimmt die App eine ähnliche Ersatzstimme. Was gerade gilt, steht unten.</div>
           <select id="voice-select" class="select" ${disabledSelect ? "disabled" : ""}>${voiceOptions}</select>
+          <button type="button" class="btn btn--ghost btn--small" data-action="speak" data-text="${esc(VOICE_TEST.ro)}" data-say="${esc(VOICE_TEST.say)}" ${sel.supported ? "" : "disabled"}>▶ Stimme testen</button>
           <div class="notice notice--${selClass}" role="status"><span aria-hidden="true">${selIcon}</span><span>${esc(speechText)}</span></div>
           ${voiceList.length === 0 && sel.supported ? `<div class="setting-hint">Dein Browser hat noch keine Stimmen gemeldet. Lade die Seite bei Bedarf neu oder prüfe die Sprachausgabe in den Systemeinstellungen.</div>` : ""}
+          ${sel.supported && voiceList.length > 0 && !sel.isRomanian ? `<div class="setting-hint voice-help"><strong>So bekommst du eine rumänische Stimme:</strong><ul><li><strong>Android:</strong> Einstellungen → System → Sprachen &amp; Eingabe → Text-in-Sprache → Google Sprachausgabe → Sprachdaten herunterladen → Rumänisch.</li><li><strong>Windows (Edge):</strong> Stimme „Microsoft Andrei Online (Natural)“ wählen.</li><li><strong>iPhone:</strong> Einstellungen → Bedienungshilfen → Vorlesen → Stimmen → Rumänisch.</li></ul></div>` : ""}
         </div>
         <div class="setting-row">
           <div class="range-head"><label class="setting-label" for="normal-rate">Normales Tempo</label><span class="range-val" id="normal-rate-val">${formatRate(normalRate)}</span></div>
@@ -3408,7 +3482,7 @@ function startChallenge() {
   render();
   scrollTop();
   app.challenge.timerId = window.setInterval(tickChallenge, 250);
-  Speech.speak(picks[0].ro, false);
+  Speech.speak(picks[0].ro, false, picks[0].say);
 }
 
 function finishChallenge(reason) {
@@ -3576,7 +3650,7 @@ function challengeNext() {
   c.error = Rec.isSupported() ? null : "unsupported";
   render();
   scrollTop();
-  Speech.speak(c.items[c.index].ro, false);
+  Speech.speak(c.items[c.index].ro, false, c.items[c.index].say);
 }
 
 /* ============================================================
@@ -3661,7 +3735,7 @@ function handleDocumentClick(e) {
   Sound.unlock();
 
   if (action === "speak") {
-    Speech.speak(target.dataset.text || "", target.dataset.slow === "1");
+    Speech.speak(target.dataset.text || "", target.dataset.slow === "1", target.dataset.say || "");
     return;
   }
   switch (action) {

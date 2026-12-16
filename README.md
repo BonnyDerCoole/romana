@@ -21,11 +21,13 @@ Die Online-Version läuft über HTTPS. Dort funktioniert die Spracherkennung mit
 - **Lernkarten & Hören**, **Quiz** (4 Antworten, Bedeutung oder Hörverstehen), **Satzbau** (Bausteine antippen), **Mini-Grammatik** (5 Abschnitte, 7 Lautkarten) und **Sprech-Challenge** (5 Sätze, 60 Sekunden, Serie, Rekord).
 - **Nachsprechen**: erkannten Text anzeigen, Wortvergleich farbig markieren, Prozent, 1–5 Sterne, Feedback. Wenn Spracherkennung fehlt, das Mikrofon blockiert ist oder ein Fehler auftritt, wechselt die App automatisch zur **Selbst-Bewertung**.
 - **Fortschritt**: XP, 5 Stufen, Tages-Streak, Fortschritt pro Lektion und Karte, gespeichert im `localStorage` dieses Geräts (versioniert und gegen kaputte Daten abgesichert). Zurücksetzen in den Einstellungen.
-- **Einstellungen**: Stimme, normales/langsames Tempo, Sound & Feedback an/aus, Browser-Hinweise.
+- **Einstellungen**: Stimme (mit Testknopf), normales/langsames Tempo, Sound & Feedback an/aus, Browser-Hinweise.
 
 ## Stimme, Mikrofon und Offline-Hinweis
 
-- Die Sprachausgabe nutzt die Stimmen des Geräts. Gibt es keine rumänische Stimme (`ro-RO`), nimmt die App eine ähnliche Ersatzstimme (z. B. Italienisch) und zeigt das ehrlich an – auch im Startbildschirm.
+- Die Sprachausgabe nutzt die Stimmen des Geräts. Automatisch wählt die App zuerst die beste rumänische Stimme (natürliche/neuronale und Google-Stimmen vor alten lokalen Systemstimmen).
+- Gibt es keine rumänische Stimme (`ro-RO`), liest eine deutsche Stimme die Lesehilfe „So sprichst du es“ vor – das klingt meist deutlich besser als eine fremdsprachige Stimme mit dem rumänischen Originaltext. Die App sagt es ehrlich an, auch im Startbildschirm. Fehlt auch eine deutsche Stimme, nimmt die App eine ähnliche Ersatzstimme (z. B. Italienisch).
+- Andere Stimmen kannst du in den Einstellungen mit „Stimme testen“ ausprobieren. Dort stehen auch Tipps, wie du eine rumänische Stimme bekommst (Android, Windows/Edge, iPhone).
 - Die Spracherkennung von Chrome braucht auf Android meist eine Internetverbindung und eine sichere Herkunft (HTTPS oder `localhost`). Beim Öffnen per `file://` kann sie blockiert sein. Die App bleibt dann voll nutzbar: Sie wechselt automatisch zur Selbst-Bewertung.
 - Der Fortschritt bleibt auf dem jeweiligen Gerät gespeichert und übersteht das Neuladen. Auf einem anderen Gerät oder in einem anderen Browser beginnt er neu.
 
